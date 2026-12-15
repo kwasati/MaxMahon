@@ -4,8 +4,8 @@ Art สั่ง deep dive หุ้นตัวหนึ่ง → ทำตา
 
 ## ขั้นตอน
 1. ออกใบข้อเท็จจริง (ตั้ง `PYTHONUTF8=1`): `py C:\WORKSPACE\projects\4-MaxMahon\scripts\fact_sheet.py <SYM> --refresh --cost <SYM>=<ต้นทุนเฉลี่ย>` — ต้นทุนของหุ้นที่ถืออยู่ใน `config.json` ท่อน `holdings`
-2. ส่งงานให้ Fable (ข้อตกลง N10) ตอบคำถาม D1–D18 ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md` ท่อน 5 + ตัววัด T1–T6 ท่อน 4 · ทุกคำถามบอกว่าใช้ท่อนไหนของใบข้อเท็จจริง · ต้นแบบรูปเล่ม 10 ท่อน: `C:\WORKSPACE\projects\4-MaxMahon\research\amata-deep-dive-2026-10-19.md`
-3. Fable จดผลที่สคริปต์ใช้ต่อ 2 ที่ (รูปเดียว: ค่า + `_source` ชี้ท่อนในเล่ม + `_as_of`):
+2. ส่งงานให้ Opus (ข้อตกลง N10) ตอบคำถาม D1–D18 ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md` ท่อน 5 + ตัววัด T1–T6 ท่อน 4 · ทุกคำถามบอกว่าใช้ท่อนไหนของใบข้อเท็จจริง · ต้นแบบรูปเล่ม 10 ท่อน: `C:\WORKSPACE\projects\4-MaxMahon\research\amata-deep-dive-2026-12-14.md`
+3. worker จดผลที่สคริปต์ใช้ต่อ 2 ที่ (รูปเดียว: ค่า + `_source` ชี้ท่อนในเล่ม + `_as_of`):
    - `config.json` `normal_eps` → `{"<SYM>": {"<FY>": กำไรปกติต่อหุ้น, "_source": ..., "_as_of": ...}}` — อย่างน้อยปีบัญชีล่าสุดที่ครบ · ติดลบ / 0 จดได้ · สคริปต์ใส่ตอนดึงข้อมูล → แก้แล้วต้องดึงใหม่ (`--refresh`) ใบถึงเปลี่ยน · `holdings.growth_scenarios` (อัตราโต 3 ฉาก อิงกำไร) · `special_dividends` (ปันผลพิเศษ)
    - `data\manual_facts\<SYM>.json` → ใบข้อเท็จจริงพิมพ์ตามที่จด ไม่คำนวณ: แบงก์ (BIS/CET1 · NPL · coverage · credit cost ย้อนหลัง) · นโยบายปันผลที่ประกาศ (ไม่ระบุ % ก็จด) · ปีก่อตั้ง / ปีเข้าตลาด
 4. ผลวางที่ `research\<sym>-deep-dive-<yyyy-mm-dd>.md` · ของเก่าของหุ้นตัวเดียวกันย้ายเข้า `_archive\<yyyy-mm>\research\`
@@ -19,7 +19,7 @@ Art สั่ง deep dive หุ้นตัวหนึ่ง → ทำตา
 - ราคาย้อนหลังใช้ราคาปิดจริง ไม่ใช่ราคาปรับปันผล (deep dive AMATA รอบแรกพลาดจุดนี้)
 - ⛔ ในตารางหนี้ A6 = ข้อมูลผิดในแหล่ง (สมการ หนี้สินรวม ≈ สินทรัพย์ − ส่วนผู้ถือหุ้น ไม่ลงตัว) → เปิดงบจริง · ส่วนผู้ถือหุ้นใน cache เป็นของบริษัทแม่ ไม่รวมผู้ถือหุ้นส่วนน้อย
 - เป้า 7–12% ของ Art พักไว้ (Art 2026-10-18 — คุยหลังได้หลักนิเวศน์ครบ): ตาราง A4 / DCA รายงานตัวเลขได้ แต่ห้ามสรุปว่าถึงเป้าหรือไม่
-- ไม่สั่งซื้อ / ขาย (ข้อตกลง R6) · ขาเซียนฮงไม่ใช้แม่แบบนี้ (ข้อตกลง N9) → `C:\WORKSPACE\projects\4-MaxMahon\hong-lens\CLAUDE.md`
+- ไม่สั่งซื้อ / ขาย (ข้อตกลง R6) · เลิกขาเซียนฮงแล้ว (F8) — หุ้นทุกตัวใช้แม่แบบนี้
 
 ## เลขที่เราตั้งเอง (ไม่ใช่คำนิเวศน์ — เขียนกำกับทุกครั้งที่ใช้)
 มูลค่าตลาด ≥5 พันล้าน · ทางยกเว้นปันผล ≥2% + ขึ้นติดกัน 3 ปี · เพดานอัตราโต 15% (ด่าน) / 10% (ใบ) · ยีลด์เฉลี่ย 3 ปี · สมการหนี้ต่างเกิน 50% · ป้ายถูก/แพง 25% บน/ล่าง · ตกอีก 20–30% (D14) · เงินสดพอจ่ายกี่ปี · กำไรตกได้อีกกี่ % · ปันผลลด ≥10% · ปันผลลด 2 ปีติด (T1)
@@ -30,5 +30,13 @@ Art สั่ง deep dive หุ้นตัวหนึ่ง → ทำตา
 - D2: ปันผลปีที่ 5 เป็นตัวเลข + อัตราโตอิงกำไร + อุปสรรค
 - D15: ≥2 เรื่อง ทุกเรื่องมีหลักฐานแย้ง + ตัวพิสูจน์ · D16: ทุกธงบอกว่าเฝ้าเรื่องไหน · ความเสี่ยงที่ไม่ใช่ความเชื่อของใครอยู่ข้อ 5 ของเล่ม
 
+## รอบทบทวนทั้งพอร์ต — ถือต่อ / ตัด (งานประจำ 3 ใน 3 · F7)
+Art สั่งวิเคราะห์หุ้นที่ถือทุกตัว → คิว `C:\WORKSPACE\projects\4-MaxMahon\roadmap\queue-holdings-reanalysis.md`
+1. `py C:\WORKSPACE\projects\4-MaxMahon\scripts\holdings_watch.py --refresh` → ตัวไหนขึ้น เปิดทบทวน / เฝ้า
+2. หุ้นในแผน + TISCO: เล่มเก่าเกินงบไตรมาสล่าสุด → deep dive ใหม่ตามขั้นตอนข้างบน · หุ้นขาเซียนฮงเดิมไม่ทำ (F8)
+3. สรุปรวม 1 ไฟล์: `research\niwes-keep-or-cut-<yyyy-mm-dd>.md` (แบบ: รอบ 2026-10-28) — ทุกตัวได้ ถือต่อ / เฝ้า / ตัด + เหตุ 1–2 บรรทัด
+4. ตัดได้เมื่อผิดทางตามกฎขาย F3 เท่านั้น · ตัวที่ตัด = ถือไว้จนได้ตัวใหม่ ห้ามซื้อเพิ่ม (แบบ F6) → หาตัวแทนตาม `C:\WORKSPACE\projects\4-MaxMahon\docs\find-new-stock.md`
+5. Art กับหัวตัดสิน → จดผลในใบคิว + ข้อตกลง F ใน `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md`
+
 ## ที่มา
-- ข้อตกลง: `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-selection-system.md` (N1–N10) · `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md` (F1–F4)
+- ข้อตกลง: `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-selection-system.md` (N1–N10) · `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md` (F1–F7)

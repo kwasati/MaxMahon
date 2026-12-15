@@ -8,7 +8,7 @@
 แผนปรับระบบ 8 ข้อ + ลำดับลงมือ + ของที่ Fable เจอ → `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-niwes-principles-plan.md`
 
 ## สถานะ
-2026-10-28 ค่ากำไรปกติ + ฉากโตของ AMATA BBL TCAP จดลง config แล้ว (2026-10-28) · TCAP 2019 ยังไม่จด (ภาษีกำไรขายบริษัทลูกไม่เปิดเผย) · AMATA ยังไม่มีข้อมูลขาย data center + กำไรแยกประเทศ
+2026-12-14 ปิด: ปรับระบบตามหลักนิเวศน์ 8 ข้อ + deep dive AMATA BBL TCAP + จดค่าลง config เสร็จ · ข้อมูลที่ยังขาด (TCAP กำไร 2019 · AMATA data center + กำไรแยกประเทศ) ไปเป็นโจทย์ deep dive รอบใหม่ คิว holdings-reanalysis
 
 ## Art เคาะ / สั่ง (วันที่ + คำ Art)
 

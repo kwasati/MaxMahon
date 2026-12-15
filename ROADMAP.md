@@ -4,21 +4,20 @@ SSOT · ทุกแถว = ชื่อ + สถานะสั้น + path �
 ## สถานะ
 | เรื่อง | สถานะ | ใบ |
 |---|---|---|
-| ใช้งานอยู่ = ชุดสคริปต์ผ่านแชท (web + server เก็บแล้ว 2026-10-07) | v7.0.0 (2026-10-09): ด่าน + ใบข้อเท็จจริง + ตัวเฝ้าหุ้นที่ถือ + deep dive ครบ 8 ตัว ไม่มีคะแนน 0–100 · ตรวจแผนจัดพอร์ต กับ วิเคราะห์หุ้นที่ถือ รอ Art ตัดสิน | `roadmap\queue-selection-rebuild.md` |
+| ใช้งานอยู่ = ชุดสคริปต์ผ่านแชท · งานประจำ 3 อย่าง: จัดพอร์ตจากรูป (2 พอร์ต) · สแกนหาหุ้นปันผลใหม่ · ทบทวนหุ้นที่ถือ ถือต่อ / ตัด | v7.0.0 · ลำดับใน `CLAUDE.md` ท่อน Rules · เลิกขาเซียนฮง 2026-12-14 (F8) ยังไม่มีตัวแทน | `roadmap\agreed-portfolio-framework.md` (F7) |
 
 ## ลำดับงาน
 | คิว | ชื่อ | สถานะ | ใบ | desk |
 |---:|---|---|---|---|
-| 1 | ตรวจสูตร / แผนการจัดพอร์ตว่าถูกจริงไหม | แผนเงินสดเคาะแล้ว (F5) · เหลือเกลี่ยเศษ | `roadmap\queue-rebalance-formula-check.md` | |
-| 2 | วิเคราะห์หุ้นที่ถืออยู่ตอนนี้ใหม่ — แนวโน้ม + ต้องปรับแผนไหม | 2026-11-02 keep-or-cut 2026-10-28: AMATA watch · BBL TCAP keep · Art ตัด SISB SECURE ถือจนได้ตัวใหม่ · ผู้สมัครอยู่ในใบ | `roadmap\queue-holdings-reanalysis.md` | |
-| 3 | เกลาหลัก deep dive ขา Niwes | ค่ากำไรปกติ + ฉากโตของ AMATA BBL TCAP จดลง config แล้ว (2026-10-28) · TCAP 2019 ยังไม่จด (ภาษีกำไรขายบริษัทลูกไม่เปิดเผย) · AMATA ยังไม่มีข้อมูลขาย data center + กำไรแยกประเทศ | `roadmap\queue-niwes-deepdive-principles.md` | z79h |
+| 1 | วิเคราะห์หุ้นที่ถืออยู่ตอนนี้ใหม่ — แนวโน้ม + ต้องปรับแผนไหม | 2026-12-15 AMATA เฝ้า · BBL TCAP ถือต่อ (deep dive 2026-12-14) | `roadmap\queue-holdings-reanalysis.md` | xd73 |
+| 2 | สแกนหาหุ้นปันผลตัวใหม่เข้า DCA (แนวนิเวศน์) + ตัวแทนขาเซียนฮงที่เลิก | 2026-12-15 เต็ง PTTEP KTC · รอบ 2 STANLY SAPPE SIS FTREIT + เจาะ KTC ค้าง (ใบงาน xd73 job-07–11) | `roadmap\queue-new-stock-scan.md` | |
 
 ## ข้อตกลงที่ล็อก
 | งานแตะเรื่อง | ใบ |
 |---|---|
 | จัดพอร์ต | `roadmap\agreed-portfolio-rebalance.md` |
 | กฎ scan | `roadmap\agreed-scan-rules.md` |
-| กรอบพอร์ต 70/25/5 | `roadmap\agreed-portfolio-framework.md` |
+| กรอบพอร์ต (หุ้นปันผลแนวนิเวศน์ + เงินสด 5% · เลิกขาเซียนฮง) | `roadmap\agreed-portfolio-framework.md` |
 | สายคัดหุ้น (ด่าน / ใบข้อเท็จจริง / deep dive / คะแนน) | `roadmap\agreed-selection-system.md` |
 | ข้อตกลง: แผนปรับระบบตามหลักนิเวศน์ 8 ข้อ + ลำดับลงมือ | `roadmap\agreed-niwes-principles-plan.md` |
 | แผนปรับระบบตามหลักนิเวศน์ ข้อ 4–8 + ของที่ Fable เจอ | `roadmap\agreed-niwes-principles-4-8.md` |

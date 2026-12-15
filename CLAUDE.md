@@ -12,11 +12,11 @@
 
 ## Rules
 - scan pipeline ต้อง deterministic ห้ามเอา AI มาตัดสินใจในสายนี้
-- ห้ามแก้ module ฝั่ง Niwes (ด่านคัด / ใบข้อเท็จจริง) จากโค้ด Hong Lens
+- เลิกขาเซียนฮงแล้ว (F8 · Art 2026-12-14) — เหลือหุ้นปันผลแนวนิเวศน์อย่างเดียว · ไม่สแกน / deep dive / ซื้อหุ้นขาเซียนฮง (TOA SISB SECURE MOSHI)
 - ไม่มีคะแนน 0–100 แล้ว (ถอด 2026-10-09) — algo ทำแค่ด่านคัด + ใบข้อเท็จจริง + ธง · คะแนน / คำตัดสินเป็นของ Art กับหัวหลัง deep dive ตามแม่แบบ D1–D18 ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md`
 - หลักนิเวศน์ที่ใช้อ้างได้ = `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md` (ทุกข้อมีแหล่ง + ป้ายว่าพูดจริงหรือเราตั้งเอง) — ไฟล์ใน `docs\niwes\` ที่ติดป้าย ⛔ ห้ามอ้างเป็นคำนิเวศน์
-- Art ส่งรูปพอร์ต + "จัดพอร์ต max mahon" → ทำตาม `C:\WORKSPACE\projects\4-MaxMahon\docs\portfolio-rebalance.md`
-- Art สั่ง deep dive หุ้น → ทำตาม `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md` (Fable · คิด 2 มุม: ก้อนที่ถืออยู่ + DCA ทุกเดือน 10 ปี)
+- งานประจำ 3 อย่าง (F7 · Art 2026-12-14) ทำตามเอกสารไม่ต้องถาม: Art ส่งรูปพอร์ต Streaming (2 พอร์ต จัดแผนเดียวกัน) → `C:\WORKSPACE\projects\4-MaxMahon\docs\portfolio-rebalance.md` · สั่ง scan หาหุ้นใหม่ → `C:\WORKSPACE\projects\4-MaxMahon\docs\find-new-stock.md` · สั่งวิเคราะห์หุ้นในพอร์ต ถือต่อ / ตัด → ท่อน "รอบทบทวนทั้งพอร์ต" ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md`
+- Art สั่ง deep dive หุ้น → ทำตาม `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md` (Opus · คิด 2 มุม: ก้อนที่ถืออยู่ + DCA ทุกเดือน 10 ปี)
 - `data\` `reports\` `config.json` `user_data.json` สคริปต์อ่าน/เขียนตอนรัน — ห้ามย้าย ห้ามเปลี่ยนชื่อ
 
 ## → ลูก
@@ -24,7 +24,7 @@
 - `C:\WORKSPACE\projects\4-MaxMahon\knowledge\knowledge-index.md` — กับดักข้อมูลที่เจอแล้ว (ตรวจตัวเลขข้ามแหล่ง · เว็บที่ดึงได้ · อัตราโตหลอก) เปิดเฉพาะใบที่งานแตะ
 - `scripts\` — 14 ไฟล์: ดึงข้อมูล (`data_adapter` `fetch_data` `set_official_adapter` `setsmart_adapter` `update_universe` `flake_queue`) · สแกน (`screen_stocks` `scan` `report_template` `history_manager`) · รายตัว / พอร์ต (`fact_sheet` `holdings_watch` `rebalance`) · `hong_stage1_scanner` · `tests\` — เทสต์ของทุกกลุ่ม
 - `config.json` — filters (ด่าน) / fact_sheet (เกณฑ์ใบข้อเท็จจริง) / special_dividends (ปันผลพิเศษที่ไม่นับเป็นปันผลปกติ) / holdings (นอกแผน + ต้นทุนเฉลี่ย + growth_scenarios = อัตราปันผลโต 3 ฉากจาก deep dive ใช้แทนกฎตายตัว) · `user_data.json` — watchlist/notes (scan อ่านตอนรัน)
-- `data\` `reports\` — ข้อมูลรัน + รายงาน scan · `research\` — deep dive ขา Niwes + TISCO (`<sym>-deep-dive-2026-10-19.md` ของ AMATA BBL TCAP ตามหลักที่เกลาใหม่ · `tisco-deep-dive-2026-10-09.md` รุ่นเก่า · รุ่นเก่าของ 3 ตัวอยู่ `_archive\2026-10\research\`) + ผล Hong scanner (`hong-v5-scan-<วันที่>`) · deep dive ขาเซียนฮงอยู่ `hong-lens\research\` · `docs\` — เอกสาร · `docs\review-2026-10\` — ผล review ระบบ + ตารางช่องว่าง (ที่มาของรูปปัจจุบัน)
-- `hong-lens\` — sub-project คัดหุ้นแนวเซียนฮง · เปิด `hong-lens\CLAUDE.md` ก่อนทำงานเรื่อง Hong Lens
+- `data\` `reports\` — ข้อมูลรัน + รายงาน scan · `research\` — deep dive ขา Niwes + TISCO (`<sym>-deep-dive-2026-12-14.md` = เล่มล่าสุดของ AMATA BBL TCAP + ผู้สมัคร PTTEP KTC BDMS · รุ่น 2026-10-19 ยังไม่ย้ายเข้า archive · `tisco-deep-dive-2026-10-09.md` รุ่นเก่า) + ผลรอบทบทวน `niwes-keep-or-cut-<วันที่>.md` + ผู้สมัครตัวใหม่ `niwes-candidates-<วันที่>.md` (deep dive KBANK KTC HMPRO) + ผล Hong scanner (`hong-v5-scan-<วันที่>`) · deep dive ขาเซียนฮงอยู่ `hong-lens\research\` · `docs\` — เอกสาร · `docs\review-2026-10\` — ผล review ระบบ + ตารางช่องว่าง (ที่มาของรูปปัจจุบัน)
+- `hong-lens\` — sub-project แนวเซียนฮง เลิกใช้ 2026-12-14 (F8) เก็บไว้อ่านประวัติ
 - `CHANGELOG.md` — ตอน bump version · `README.md` — WHY/HOW/WHAT
 - `_archive\2026-10\` — web + server + mockup + DESIGN.md + แผนเก่า + สคริปต์กับเอกสารที่เลิกใช้ 2026-10-09 (คะแนนเดิม / กฎขายเดิม / จัดพอร์ตชุด server / ของใช้ครั้งเดียว / งานวิจัยรายตัวรุ่น พ.ค. 2026 / ภาพพอร์ตเก่า) (เปิดกลับ: `_archive\2026-10\README.md`)

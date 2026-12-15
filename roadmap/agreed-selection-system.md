@@ -11,5 +11,5 @@
 - N6 สูตรคะแนนเดิมถือว่าเราตั้งเองทั้งชุด (ไฟล์หนังสือนิเวศน์ ch01–ch08 ที่ spec เดิมอ้างไม่มี) — Art: "4-5 ใช่"
 - N7 ไม่ตั้งเวลารัน — ข้อมูล / ราคารันมือผ่านแชทเมื่อจะใช้ — Art: "4-5 ใช่"
 - N8 deep dive ทำทุกตัวที่ถือ — Art: "deep dive จริงๆเราต้องทำทุกตัวนั่นแหละ" · ขั้นตอน: `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md`
-- N9 ขาเซียนฮงไม่ใช้เกณฑ์นิเวศน์ — Art: "4 ตัวนอกจาก amata/bbl/tcap เป็นหุ้นตามหลัก hong ไม่ใช่ niwes"
-- N10 งาน deep dive ใช้ Fable · worker ใช้ Sonnet — Art: "ลุย sonnet worker fable deep dive"
+- N9 ขาเซียนฮงไม่ใช้เกณฑ์นิเวศน์ — Art: "4 ตัวนอกจาก amata/bbl/tcap เป็นหุ้นตามหลัก hong ไม่ใช่ niwes" · เลิกแล้ว 2026-12-14 ไม่มีขาเซียนฮง (F8 ใน `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md`)
+- N10 งาน deep dive ใช้ Opus (`ws.mjs send <job> --model opus`) — 2026-12-14 Art: "เลิกให้ fable deep dive ใช้แค่ opus ก็พอ เพราะติด limit" (เดิม Fable · Art 2026-10-09 "ลุย sonnet worker fable deep dive")

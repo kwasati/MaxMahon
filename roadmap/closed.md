@@ -4,11 +4,10 @@
 | เรื่อง | เมื่อ | เสร็จ / ปิดเพราะ | ใบ |
 |---|---|---|---|
 | Framework Buffett-Quality + เซียนฮง v3 | ไม่ระบุวันในไฟล์เดิม (ไฟล์ 2026-04-20) | ถูกแทนด้วย Niwes (niwes-04-framework-migration) | \_archive\2026-10\docs-archive\ |
-| หน้า web + server เลิกใช้ เก็บเข้า `_archive\2026-10\` | 2026-10-07 | คำ Art: "ตัวหน้า web+server ที่เปิดรันไว้ก็ไม่ได้ใช้เลย อยากให้เอาไปเก็บทั้งหมดด้วยซ้ำ" | \_archive\2026-10\README.md |
-| งาน Task Scheduler `Max Mahon Weekly` ปิด (disable) · path เก่า `C:\WORKSPACE\projects\max\run_weekly.bat` | 2026-10-07 | web + server เลิกใช้ (ข้างบน) | ไม่มี |
-| review สคริปต์ทั้งหมด — การทำงาน + ตรงคอนเซป + สูตรคำนวณ + ไฟล์ที่ต้องเก็บกวาด | 2026-10-09 | เสร็จ — review ครบ งานแก้ไปอยู่ที่ สร้างสายคัดหุ้นรูปใหม่ | `C:\WORKSPACE\projects\4-MaxMahon\roadmap\queue-scripts-review.md` |
-| สร้างสายคัดหุ้นรูปใหม่ — ฐานข้อมูลปันผล + ด่านตามหลักนิเวศน์ + ใบข้อเท็จจริงแทนคะแนน + ป้ายราคา + เฝ้าหุ้นที่ถือ + เก็บกวาด | 2026-10-09 | เสร็จ — v7.0.0 · pytest 146 · ของที่ยังเปิด (ไม่มีใครสั่ง) จดในใบ | `C:\WORKSPACE\projects\4-MaxMahon\roadmap\queue-selection-rebuild.md` |
+| ตรวจสูตร / แผนการจัดพอร์ตว่าถูกจริงไหม | 2026-12-14 | เกลี่ยเศษทำแล้วใน rebalance.py (ปัดลงแล้วเติมทีละล็อตให้ตัวที่ขาดมากสุด ไม่เกินเป้า) · แผนเงินสด = F5 · การจัดพอร์ตประจำอยู่ที่ docs\portfolio-rebalance.md | `roadmap\queue-rebalance-formula-check.md` |
+| เกลาหลัก deep dive ขา Niwes | 2026-12-14 | ปรับระบบตามหลักนิเวศน์ 8 ข้อ + deep dive AMATA BBL TCAP + จดค่าลง config เสร็จ · ข้อมูลที่ยังขาด (TCAP กำไร 2019 · AMATA data center + กำไรแยกประเทศ) ไปเป็นโจทย์ deep dive รอบใหม่ คิว holdings-reanalysis | `roadmap\queue-niwes-deepdive-principles.md` |
 
 ## เดือนก่อน
+- `roadmap\closed-2026-10.md`
 - `roadmap\closed-2026-08.md`
 - `roadmap\closed-2026-04.md`
