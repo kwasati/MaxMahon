@@ -29,6 +29,6 @@
 - 2026-10-28 "จดค่าจาก deep dive ใหม่ 2026-10-19 ลง config.json (normal_eps + holdings.growth_scenarios) ของ AMATA BBL TCAP · TCAP 2019 เช็คก่อน ไม่ชัดจดแค่ 2025 · TISCO คงไว้ (ผ่าน Karl)"
 
 ## ใบที่เกี่ยว
-- deep dive ใหม่ 2026-10-19: `C:\WORKSPACE\projects\4-MaxMahon\research\amata-deep-dive-2026-10-19.md` · `C:\WORKSPACE\projects\4-MaxMahon\research\bbl-deep-dive-2026-10-19.md` · `C:\WORKSPACE\projects\4-MaxMahon\research\tcap-deep-dive-2026-10-19.md` (ค่าที่ต้องจดลง config อยู่ท่อนท้ายของแต่ละเล่ม)
+- deep dive ใหม่ 2026-10-19: `C:\WORKSPACE\projects\4-MaxMahon\_archive\2026-12\research\amata-deep-dive-2026-10-19.md` · `C:\WORKSPACE\projects\4-MaxMahon\_archive\2026-12\research\bbl-deep-dive-2026-10-19.md` · `C:\WORKSPACE\projects\4-MaxMahon\_archive\2026-12\research\tcap-deep-dive-2026-10-19.md` (ค่าที่ต้องจดลง config อยู่ท่อนท้ายของแต่ละเล่ม)
 - ข้อตกลงข้อ 4–8: `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-niwes-principles-4-8.md`
 - ขั้นตอน deep dive: `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md`

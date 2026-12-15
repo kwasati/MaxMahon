@@ -2,7 +2,7 @@
 
 Art's order 2026-12-14: portfolio = AMATA · BBL · TCAP + 1 new dividend stock + 5% cash ("ใช่ หาใหม่สิ"). Procedure: `docs/find-new-stock.md`.
 
-Scan: `screen_stocks.py --fresh` → `data/screener_2026-12-14.json` → `reports/scan_2026-12-14.md` · 930 scanned, 120 passed (main 113 / growth exception 7) · prices close 2026-12-11. Fact sheets (no `--cost`): `_desk/maxmahon/xd73/facts/<SYM>_2026-12-14.md`.
+Scan: `screen_stocks.py --fresh` → `data/screener_2026-12-14.json` → `reports/scan_2026-12-14.md` · 930 scanned, 120 passed (main 113 / growth exception 7) · prices close 2026-12-11. Fact sheets (no `--cost`): `_archive/desk/2026-12/xd73/facts/<SYM>_2026-12-14.md`.
 
 ## 1. Shortlist rule (head)
 From the passed list, excluding holdings and the "check data first" (abnormal yield) group: dividend paid ≥18 years in a row · market cap ≥20B · no lit flag (PAYOUT / LOSS / T1) · not a bank (portfolio already holds BBL TCAP + TISCO) · positive 10-year dividend growth. Then 5 names got a fact sheet.
@@ -46,7 +46,7 @@ Head's read (not an order):
 - Weight sketch for Art (cash 5%): AMATA 30 · BBL 25 · TCAP 20 · 4th 20. Financials would be 65% of the plan (+ TISCO off-plan) with KTC — R5 says that concentration is intended.
 
 ## 5. Round 2 — numbers only, no size cut beyond the 5 bn gate (Art 2026-12-15)
-Section 1's 20 bn cut was the head's own and is dropped. Rule (ours): paid ≥10 yrs in a row · ≤1 cut ≥10% in 10 yrs · 10-yr DPS growth ≥3% · no flag · not a bank / already studied → STANLY SAPPE SIS SAT FTREIT SYNEX SKR SAUCE. Fact sheets `_desk/maxmahon/xd73/facts/<SYM>_2026-12-15.md` (mechanical growth — optimistic).
+Section 1's 20 bn cut was the head's own and is dropped. Rule (ours): paid ≥10 yrs in a row · ≤1 cut ≥10% in 10 yrs · 10-yr DPS growth ≥3% · no flag · not a bank / already studied → STANLY SAPPE SIS SAT FTREIT SYNEX SKR SAUCE. Fact sheets `_archive/desk/2026-12/xd73/facts/<SYM>_2026-12-15.md` (mechanical growth — optimistic).
 
 | | Price | Cuts ≥10% (all history) | Payout FY2025 | Flag lit | Read |
 |---|---:|---:|---:|---|---|

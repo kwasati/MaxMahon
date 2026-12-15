@@ -2,16 +2,20 @@
 ใบของ `C:\WORKSPACE\projects\4-MaxMahon\ROADMAP.md` · สร้าง 2026-12-14
 
 ## ขอบเขต
-หาหุ้นปันผลระยะยาวตัวใหม่ที่จะ DCA ทุกเดือนไปเรื่อย ๆ ตามแนวนิเวศน์ (ซื้อไม่สนราคา เงินแต่ละเดือนไม่เท่ากัน) · ขั้นตอนประจำ: `C:\WORKSPACE\projects\4-MaxMahon\docs\find-new-stock.md`
-- เลิกขาเซียนฮงแล้ว (F8 · Art 2026-12-14) → น้ำหนัก 25% ของ TOA SISB SECURE MOSHI ต้องได้หุ้นปันผลแนวนิเวศน์มาแทน
-- ผู้สมัครที่มีแล้ว (ราคา 2026-10-27): ขา Niwes KTC (แข็งสุด เสนอเป็นตัวเพิ่ม) · KBANK (ไม่ดีกว่า BBL) · HMPRO (ยังไม่ใช่)
+หาหุ้นปันผลระยะยาวตัวที่ 4 ของพอร์ตใหม่ = AMATA BBL TCAP + ตัวใหม่ 1 ตัว + เงินสด 5% (F7 F8 · Art 2026-12-14) · DCA ทุกเดือนไม่สนราคา เงินแต่ละเดือนไม่เท่ากัน · ขั้นตอนประจำ: `C:\WORKSPACE\projects\4-MaxMahon\docs\find-new-stock.md`
+- หุ้นเซียนฮงเดิม TOA SISB SECURE MOSHI ถือไว้ ห้ามซื้อเพิ่ม ขายตอนได้ตัวใหม่ / แผนชัด (F8)
+- คัดด้วยตัวเลข ไม่ตั้งเกณฑ์ขนาดเพิ่มจากด่าน 5 พันล้าน (Art 2026-12-15)
 
 ## สถานะ
-2026-12-15 ตัวเต็งตัวที่ 4 = PTTEP (Art ชอบ อยากได้หุ้นพลังงาน) + KTC (Art หวั่นใจสุด) · BDMS ตก · รอบ 2 คัดด้วยตัวเลขได้ STANLY SAPPE SIS FTREIT · ต่อ: งาน job-07 ถึง job-11 ใน desk xd73 (deep dive STANLY SAPPE SIS FTREIT + เจาะประวัติ ราคาพีค ผู้บริหาร ข่าว KTC) ใบงานเขียนแล้ว แท็บ Opus ชน limit ยังไม่ได้เขียนสักเล่ม → ส่งใหม่ด้วย ws.mjs send <job> --model opus · แล้วเลือกตัวที่ 4 + สัดส่วน (ร่าง AMATA 30 BBL 25 TCAP 20 ตัวที่ 4 20 เงินสด 5) → แก้ TARGETS ใน rebalance.py + F1 · ผลอยู่ research\niwes-candidates-2026-12-14.md ท่อน 4–6
+2026-12-15 ตัวเต็ง = PTTEP (Art ชอบ อยากได้หุ้นพลังงาน) + KTC (Art หวั่นใจสุด: เคยพีค ราคาร่วงมาก) · BDMS ตก (ปันผลปกติไม่ถึงเกณฑ์ C2) · ผลทั้งหมด `C:\WORKSPACE\projects\4-MaxMahon\research\niwes-candidates-2026-12-14.md` ท่อน 4–6
+ต่อ (ยังไม่ได้ทำ · Art สั่งลุยแล้ว 2026-12-15 แต่แท็บ Opus ชน limit ยังไม่มีเล่มไหนเขียน):
+1. deep dive STANLY SAPPE SIS FTREIT (รอบ 2 คัดด้วยตัวเลข) + เจาะ KTC: ราคาตอนพีคกับเหตุที่ร่วง · ผู้บริหารทุกชุด · คดี · ข่าว 2015–2026 → ใบงานเขียนเสร็จแล้ว 5 ใบ (path ในท่อน ใบที่เกี่ยว)
+2. วิธีส่ง: `ws.mjs plan maxmahon` → `ws.mjs desk` → `ws.mjs job <slug>` ทีละใบ → คัด `## งาน` จากใบเก่า (path ใบข้อเท็จจริง `_desk\maxmahon\xd73\facts\` ในใบเก่า → ออกใหม่ด้วย `fact_sheet.py <SYM> --out <ws.mjs file>`) → `ws.mjs send <job> --model opus` (N10)
+3. ได้ครบ → เทียบกับ PTTEP KTC ในตารางท่อน 4 ของ niwes-candidates → เสนอตัวที่ 4 + สัดส่วน → Art เคาะ → แก้ `TARGETS` ใน `scripts\rebalance.py` + F1 ใน `roadmap\agreed-portfolio-framework.md` + เพิ่ม `normal_eps` / `growth_scenarios` ของตัวใหม่ใน config จากท่อนท้ายเล่ม
 
 ## ต้องเคาะ
-1. สัดส่วนใหม่ของ AMATA BBL TCAP + ตัวใหม่ (เงินสดคง 5% ตาม F5) — เสนอหลังได้ตัวใหม่
-2. ตัวที่ 4 ตัวไหน (ผู้สมัครเดิม KTC แข็งสุด รอบ 10-28 · รอผลสแกนใหม่)
+1. ตัวที่ 4: PTTEP · KTC · หรือตัวจากรอบ 2 (หลัง deep dive ข้อ 1 ของ ต่อ)
+2. สัดส่วนใหม่ — ร่างของหัว: AMATA 30 · BBL 25 · TCAP 20 · ตัวที่ 4 20 · เงินสด 5 (ถ้า KTC หุ้นการเงินรวม 65% ไม่นับ TISCO — R5 ว่าตั้งใจ)
 
 ## Art เคาะ / สั่ง (วันที่ + คำ Art)
 - 2026-12-14 Art: "อีกอย่าง กูอยากทำการ scan หาหุ้นใหม่ ที่เน้นปันผลในระยะยาว เพราะแผนคือ dca ซื้อแบบไม่สนราคา ทุกเดือนละ 1-2 ครั้ง ด้วยเงินสด ที่ไม่ได้เท่ากันทุกเดือน เพราะขึ้นกับเงินที่หาได้ เป้าคือ dca หุ้นที่เลือกไว้ไปเรื่อยๆ เพื่อหวังปันผล ตามแนว niwes"
@@ -24,6 +28,8 @@
 - 2026-12-15 "Art (เกณฑ์ขนาดของนิเวศน์ = ไม่มีเลข · ด่านเรา 5 พันล้าน): งั้นไปดูกันที่ 5พันล้าน ว่าจะเจอตัวไหนบ้าง ลุยเลย"
 
 ## ใบที่เกี่ยว
-- ผู้สมัครขา Niwes เทียบหุ้นที่ถือ: `C:\WORKSPACE\projects\4-MaxMahon\research\niwes-candidates-2026-10-28.md`
-- เลิกขาเซียนฮง (F8) + กติกาขาย SISB SECURE (F6): `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md`
-- ด่านคัด (N4 N5): `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-selection-system.md`
+- ใบงานที่ยังไม่ได้ทำ (ท่อน `## งาน` คัดใช้ได้ทั้งท่อน · โฟลเดอร์ไม่อยู่ใน git อยู่บนเครื่องนี้เท่านั้น): `C:\WORKSPACE\_archive\desk\2026-12\xd73\job-07-dd-stanly.md` · `C:\WORKSPACE\_archive\desk\2026-12\xd73\job-08-dd-sappe.md` · `C:\WORKSPACE\_archive\desk\2026-12\xd73\job-09-dd-sis.md` · `C:\WORKSPACE\_archive\desk\2026-12\xd73\job-10-dd-ftreit.md` · `C:\WORKSPACE\_archive\desk\2026-12\xd73\job-11-ktc-history.md`
+- ผลรอบนี้ (ตาราง + เหตุคัด/ตัด รอบ 1–2): `C:\WORKSPACE\projects\4-MaxMahon\research\niwes-candidates-2026-12-14.md` · เล่ม `C:\WORKSPACE\projects\4-MaxMahon\research\pttep-deep-dive-2026-12-14.md` · `C:\WORKSPACE\projects\4-MaxMahon\research\ktc-deep-dive-2026-12-14.md` · `C:\WORKSPACE\projects\4-MaxMahon\research\bdms-deep-dive-2026-12-14.md`
+- ผลสแกน 2026-12-14: `C:\WORKSPACE\projects\4-MaxMahon\reports\scan_2026-12-14.md`
+- รอบก่อน (KBANK KTC HMPRO): `C:\WORKSPACE\projects\4-MaxMahon\research\niwes-candidates-2026-10-28.md`
+- กรอบพอร์ต + เลิกเซียนฮง (F1 F5–F8): `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md` · ด่านคัด (N4 N5 N10): `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-selection-system.md`

@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from history_manager import passed_of  # noqa: E402
 
-CLOSING = "รายงานนี้บอกแค่ว่าผ่านด่าน ไม่ใช่คำแนะนำ — ดูต่อด้วย `py scripts\fact_sheet.py <SYM>`"
+CLOSING = "รายงานนี้บอกแค่ว่าผ่านด่าน ไม่ใช่คำแนะนำ — ดูต่อด้วย `py scripts/fact_sheet.py <SYM>`"
 PATH_LABEL = {"main": "ทางหลัก", "growth": "ทางอนุโลม"}
 
 
