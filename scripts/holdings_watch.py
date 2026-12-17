@@ -2,8 +2,7 @@
 
 Usage: py scripts\\holdings_watch.py [--cost SYM=ราคา ...] [--refresh] [--out reports\\holdings]
 
-Holdings = keys of rebalance.TARGETS (in plan, read at call time - never copied; leg from rebalance.LEGS) + config.json holdings.off_plan.
-ขาเซียนฮง rows: no gate / T flags / year-N scenarios (S3: Hong scanner is not imported). Roll-up = ขา Niwes only.
+Holdings = keys of rebalance.TARGETS (in plan, read at call time - never copied; leg from rebalance.LEGS) + config.json holdings.off_plan. Roll-up = ขา Niwes only.
 Status rule (fixed): เปิดทบทวน = T1 triggered · เฝ้า = any other flag triggered · ปกติ = none.
 Every threshold comes from config.json (fact_sheet + holdings). No score, no rank, no instruction to trade.
 """
@@ -22,9 +21,8 @@ import fact_sheet as fsmod  # noqa: E402
 NA = fsmod.NA
 REVIEW, WATCH, NORMAL = "เปิดทบทวน", "เฝ้า", "ปกติ"
 DEFAULT_HOLDINGS = {"off_plan": ["TISCO"], "costs": {}, "costs_as_of": None, "yoc_year": 10}
-LEG_NIWES, LEG_HONG = "niwes", "hong"
-LEG_TEXT = {LEG_NIWES: "Niwes", LEG_HONG: "เซียนฮง", None: "นอกแผน"}
-HONG_STATUS = "ขาเซียนฮง — ดูด้วย Hong scanner"
+LEG_NIWES = "niwes"
+LEG_TEXT = {LEG_NIWES: "Niwes", None: "นอกแผน"}
 NO_COST_TEXT = "ไม่ได้กรอก — ใช้ราคาวันนี้"
 
 
@@ -41,10 +39,10 @@ def load_holdings_cfg(path=fsmod.CONFIG_PATH) -> dict:
 def holding_entries(hcfg: dict) -> list:
     """[{symbol, in_plan, target, leg}] - plan keys of rebalance.TARGETS (leg from rebalance.LEGS), then config off_plan (deduped).
 
-    Order: ขา Niwes -> ขาเซียนฮง -> in-plan without a leg -> off-plan."""
+    Order: ขา Niwes -> in-plan without a leg -> off-plan."""
     import rebalance
     leg_of = {s: leg for leg, syms in rebalance.LEGS.items() for s in syms}
-    rank = {LEG_NIWES: 0, LEG_HONG: 1, None: 2}
+    rank = {LEG_NIWES: 0, None: 1}
     plan = sorted(rebalance.TARGETS, key=lambda s: rank.get(leg_of.get(s), 2))  # stable: keeps TARGETS order inside a leg
     entries = [{"symbol": fsmod.bare_symbol(s), "in_plan": True, "target": float(rebalance.TARGETS[s]), "leg": leg_of.get(s)}
                for s in plan]
@@ -109,21 +107,20 @@ def summarize(entry: dict, fs: dict, cost, year: int) -> dict:
     used = cost if cost else fs.get("price")
     base = fs["dividends"]["base_dps"]
     idx = _cost_index(fs, used)
-    hong = row["leg"] == LEG_HONG  # เซียนฮง: no Niwes gate / T flags / year-N scenarios - facts only
     row.update(
         price=fs.get("price"), price_date=fs.get("price_date"), age=fs.get("price_age_days"),
         yield_today=fs["today"]["yield"], cost_text=(f"{cost:g}" if cost else NO_COST_TEXT), cost_used=used,
         pnl_pct=(((fs.get("price") / cost) - 1) * 100 if cost and fs.get("price") else None),
         yoc_now=(base / used * 100 if base and used else None),
-        yoc_scen={k: (None if hong else yoc_at(fs, k, year, idx)) for k in fsmod.SCENARIOS},
+        yoc_scen={k: yoc_at(fs, k, year, idx) for k in fsmod.SCENARIOS},
         dca={m: (None if row["leg"] != LEG_NIWES else fsmod.dca_yoc(base, fs.get("price"), (fs.get("rates") or {}).get("mid"), year,
                                                                    fs["cfg"]["dca_years"], m)) for m in (fsmod.PRICE_GROWS, fsmod.PRICE_FLAT)},
         rates=dict(fs.get("rates") or {}), rates_fixed=dict(fs.get("rates_fixed") or {}),
-        rates_source=dict(fs.get("rates_source") or {"kind": "fixed"}), scenario_ok=(not hong) and (fs.get("rates") or {}).get("mid") is not None,
-        price_label=fs["price_label"]["label"], gate=("—" if hong else (fs.get("gate") or {}).get("status", NA)),
-        status=(HONG_STATUS if hong else status_of(fs)),
-        flags=([] if hong else [f["code"] for f in triggered_flags(fs)]),
-        missing=([] if hong else [f["code"] for f in fs.get("flags", []) if f.get("triggered") is None]))
+        rates_source=dict(fs.get("rates_source") or {"kind": "fixed"}), scenario_ok=(fs.get("rates") or {}).get("mid") is not None,
+        price_label=fs["price_label"]["label"], gate=(fs.get("gate") or {}).get("status", NA),
+        status=status_of(fs),
+        flags=[f["code"] for f in triggered_flags(fs)],
+        missing=[f["code"] for f in fs.get("flags", []) if f.get("triggered") is None])
     return row
 
 
@@ -227,21 +224,18 @@ def render_report(rows: list, sheets: dict, today: str, cfg: dict, hcfg: dict, r
         flags = ", ".join(r["flags"]) or "—"
         if r["missing"]:
             flags += f" (ไม่มีข้อมูล: {', '.join(r['missing'])})"
-        hong = r["leg"] == LEG_HONG
-        dash = lambda v: "—" if hong else v
         body.append([r["symbol"], r["leg_text"], r["plan_text"], ("—" if r["target"] is None else _f(r["target"], 2, "")), _f(r["price"], 2, ""),
                      NA if r["age"] is None else r["age"], _f(r["yield_today"]), r["cost_text"],
                      ("—" if r["pnl_pct"] is None else f"{r['pnl_pct']:+,.1f}%"), _f(r["yoc_now"]),
-                     dash(_rates(r)), dash(_scen(r, "bad")), dash(_scen(r, "mid")), dash(_scen(r, "good")),
-                     dash(_f((r.get("dca") or {}).get(fsmod.PRICE_GROWS))), dash(_f((r.get("dca") or {}).get(fsmod.PRICE_FLAT))),
-                     dash(r["price_label"]), dash(r["gate"]), dash(flags), r["status"]])
+                     _rates(r), _scen(r, "bad"), _scen(r, "mid"), _scen(r, "good"),
+                     _f((r.get("dca") or {}).get(fsmod.PRICE_GROWS)), _f((r.get("dca") or {}).get(fsmod.PRICE_FLAT)),
+                     r["price_label"], r["gate"], flags, r["status"]])
     lines += fsmod._table(head, body)
-    lines += ["", "ขาเซียนฮง (TOA SISB SECURE MOSHI) คัดด้วย `scripts\\hong_stage1_scanner.py` ตาม `hong-lens\\CLAUDE.md` — ตารางนี้ไม่ใช้ผลด่าน/ธง T/ฉากปีที่ "
-              f"{year} ของนิเวศน์กับขานี้ แสดงแค่ข้อเท็จจริงกลาง ๆ (ราคา · ต้นทุน · กำไร/ขาดทุนเทียบต้นทุน · yield · ปันผลเทียบต้นทุน)"]
     asof = hcfg.get("costs_as_of")
     if asof:
         lines.append(f"ต้นทุนเฉลี่ยในตาราง ณ วันที่ {asof} (จาก config `holdings.costs`)")
-    lines += ["", f"## รวมเฉพาะขา Niwes (AMATA BBL TCAP · ถ่วงน้ำหนักตามเป้าสัดส่วน ปรับฐานเป็น 100% · เทียบเป้า {lo:g}–{hi:g}%)", ""]
+    niwes = sorted(r["symbol"] for r in rows if r.get("leg") == LEG_NIWES)
+    lines += ["", f"## รวมเฉพาะขา Niwes ({' '.join(niwes)} · ถ่วงน้ำหนักตามเป้าสัดส่วน ปรับฐานเป็น 100% · เทียบเป้า {lo:g}–{hi:g}%)", ""]
     roll = portfolio_rollup(rows)
     names = {"now": "วันนี้ (ก้อนที่ถืออยู่)", "bad": f"ก้อนที่ถืออยู่ ปีที่ {year} แย่", "mid": f"ก้อนที่ถืออยู่ ปีที่ {year} กลาง",
              "good": f"ก้อนที่ถืออยู่ ปีที่ {year} ดี", "dca_grows": f"DCA ปีที่ {year} กลาง ราคาโตเท่าปันผล",

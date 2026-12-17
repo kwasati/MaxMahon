@@ -132,21 +132,19 @@ class RollupTest(unittest.TestCase):
 
 class DcaRollupTest(unittest.TestCase):
     def test_dca_columns_niwes_only_and_weighted_rollup(self):
-        # assert: ขา Niwes row gets DCA mid year 10 (flat = 1.05^10 x 1.0 / 20 = 8.14%, grows < flat); hong + off-plan rows None;
+        # assert: ขา Niwes row gets DCA mid year 10 (flat = 1.05^10 x 1.0 / 20 = 8.14%, grows < flat); off-plan row None;
         # rollup weights by target (30 vs 10) and skips non-Niwes; report has both DCA headers and no banned words
         e = lambda s, w, leg, ip=True: {"symbol": s, "in_plan": ip, "target": w, "leg": leg}
         a = hw.summarize(e("A", 30.0, "niwes"), fake_fs("A", price=20, base=1), None, 10)
         b = hw.summarize(e("B", 10.0, "niwes"), fake_fs("B", price=10, base=1), None, 10)
-        h = hw.summarize(e("H", 10.0, "hong"), fake_fs("H"), None, 10)
         o = hw.summarize(e("O", None, None, False), fake_fs("O"), None, 10)
         self.assertAlmostEqual(a["dca"][fsmod.PRICE_FLAT], 1.05 ** 10 / 20 * 100)
         self.assertLess(a["dca"][fsmod.PRICE_GROWS], a["dca"][fsmod.PRICE_FLAT])
-        self.assertIsNone(h["dca"][fsmod.PRICE_FLAT])
         self.assertIsNone(o["dca"][fsmod.PRICE_GROWS])
-        roll = hw.portfolio_rollup([a, b, h, o])
+        roll = hw.portfolio_rollup([a, b, o])
         self.assertAlmostEqual(roll["dca_flat"]["value"], (30 * a["dca"][fsmod.PRICE_FLAT] + 10 * b["dca"][fsmod.PRICE_FLAT]) / 40)
         self.assertEqual(roll["dca_flat"]["skipped"], [])
-        text = hw.render_report([a, b, h, o], {}, "2026-10-09", CFG, HCFG)
+        text = hw.render_report([a, b, o], {}, "2026-10-09", CFG, HCFG)
         self.assertIn("ราคาโตเท่าปันผล", text)
         self.assertIn("ราคานิ่ง", text)
         for w in BANNED:
@@ -327,32 +325,21 @@ if __name__ == "__main__":
 
 class LegTest(unittest.TestCase):
     def test_entries_sorted_by_leg_from_rebalance_legs(self):
-        # assert: order niwes -> hong -> off-plan; leg values come from rebalance.LEGS; TISCO has no leg
+        # assert: order follows rebalance.LEGS then off-plan; leg values come from rebalance.LEGS; TISCO has no leg
         e = hw.holding_entries(HCFG)
-        self.assertEqual([x["leg"] for x in e], ["niwes"] * 3 + ["hong"] * 4 + [None])
-        self.assertEqual([x["symbol"] for x in e if x["leg"] == "hong"], rebalance.LEGS["hong"])
+        expected = [leg for leg, syms in rebalance.LEGS.items() for _ in syms] + [None]
+        self.assertEqual([x["leg"] for x in e], expected)
+        self.assertEqual([x["symbol"] for x in e if x["leg"] is not None], [s for syms in rebalance.LEGS.values() for s in syms])
 
-    def test_hong_row_has_no_gate_flags_scenarios_but_keeps_pnl_and_yield(self):
-        # assert: hong status text; flags/gate/year-10 cells "—" even when T1 would trigger; pnl vs cost = (20/16-1)=+25.0%
-        ent = {"symbol": "TOA", "in_plan": True, "target": 7.5, "leg": "hong"}
-        r = hw.summarize(ent, fake_fs("TOA", price=20, base=1, trig=("T1",)), 16.0, 10)
-        self.assertEqual(r["status"], hw.HONG_STATUS)
-        self.assertEqual(r["flags"], [])
-        self.assertAlmostEqual(r["pnl_pct"], 25.0)
-        self.assertAlmostEqual(r["yoc_now"], 1 / 16.0 * 100)
-        self.assertAlmostEqual(r["yield_today"], 5.0)
-
-    def test_report_hong_rows_dashed_rollup_niwes_only_and_cost_date(self):
-        # assert: report says เฉพาะขา Niwes, mentions hong_stage1_scanner + cost date; hong T1 does not create a เปิดทบทวน section
+    def test_report_rollup_niwes_only_and_cost_date(self):
+        # assert: report says เฉพาะขา Niwes + cost date; legs from rebalance.LEGS; roll-up value from the niwes rows only
         def builder(sym, costs):
             return fake_fs(sym, trig=("T1",) if sym == "TOA" else ())
         text, rows, _, _ = hw.run({}, builder=builder, today="2026-10-09",
                                   cfg_path=ROOT / "tests" / "_no_such_config.json")
         self.assertIn("เฉพาะขา Niwes", text)
-        self.assertIn("hong_stage1_scanner.py", text)
-        self.assertNotIn("### TOA", text)
-        self.assertEqual([r["leg"] for r in rows if r["in_plan"]], ["niwes"] * 3 + ["hong"] * 4)
+        self.assertEqual([r["leg"] for r in rows if r["in_plan"]], [leg for leg, syms in rebalance.LEGS.items() for _ in syms])
         roll = hw.portfolio_rollup(rows)
         self.assertEqual(roll["now"]["skipped"], [])
-        # niwes only: 3 stocks, weights 35/22.5/12.5 -> same yoc each (price 20 base 1 => 5%)
+        # every niwes stock has the same yoc (price 20 base 1 => 5%), so the weighted value is 5% regardless of weights
         self.assertAlmostEqual(roll["now"]["value"], 5.0)
