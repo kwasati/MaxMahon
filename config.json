@@ -46,8 +46,8 @@
     "PTTEP": {"2025": 14.0, "2024": 20.17, "2022": 23.76, "2021": 11.85, "2019": 10.79, "2018": 9.43, "2017": 6.39, "_source": "research/pttep-deep-dive-2026-12-14.md section 2.3 — reported baht EPS x (profit from normal operations / net profit, both USD million): FY2025 15.18 x 1,687/1,830 = 14.00 (MD&A FY2025 filed 2026-02-09: removed +143 non-operating = Algeria Touat bargain-purchase gain +96, oil-price hedging gain +57, FX tax effect +18, FX/others +11, exploration write-off -39) · FY2024 19.86 x 2,262/2,227 (MD&A FY2025) · FY2022 17.94 x 2,647/1,999 and FY2021 9.70 x 1,479/1,211 (One Report 2022) · FY2019 11.72 x 1,445/1,569, FY2018 8.69 x 1,215/1,120, FY2017 4.54 x 836/594 (Annual Report 2019 + press release 496). Oil-price level is NOT normalised: Dubai averaged 69.4 (2025), 79.7 (2024), 97.1 (2022), 68.8 (2021), 63.2 (2019), 69.2 (2018), 53.1 (2017)", "_as_of": "2026-12-14"}
   },
   "holdings": {
-    "off_plan": ["TISCO", "TOA", "SISB", "SECURE", "MOSHI"],
-    "costs": {"AMATA": 26.3, "BBL": 172.1, "TCAP": 59.8, "TISCO": 103.16, "TOA": 12.7, "SISB": 9.54, "SECURE": 12.39, "MOSHI": 36.42},
+    "off_plan": ["TISCO"],
+    "costs": {"AMATA": 26.3, "BBL": 172.1, "TCAP": 59.8, "TISCO": 103.16},
     "costs_as_of": "2026-12-14",
     "yoc_year": 10,
     "growth_scenarios": {

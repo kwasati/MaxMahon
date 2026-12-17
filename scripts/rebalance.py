@@ -7,7 +7,7 @@
 """
 import argparse
 
-# เป้า 2026-12-17 — Niwes 95 (AMATA 25 / BBL 25 / TCAP 20 / PTTEP 25) + เงินสด 5 · TOA SISB SECURE MOSHI = นอกแผน ขายรอบจัดพอร์ตถัดไป
+# เป้า 2026-12-17 — Niwes 95 (AMATA 25 / BBL 25 / TCAP 20 / PTTEP 25) + เงินสด 5 · TOA SISB SECURE MOSHI ขายแล้ว 2026-12-17
 TARGETS = {"AMATA": 25.0, "BBL": 25.0, "TCAP": 20.0, "PTTEP": 25.0}
 CASH_TARGET = 5.0
 LOT = 100
