@@ -8,11 +8,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import rebalance as rb  # noqa: E402
 
-# snapshot 2026-07-20 (vol, price)
+# snapshot 2026-07-20 (vol, price) — 4 หุ้นในแผนเป้า 2026-12-17 · PTTEP ปริมาณ/ราคาสมมติ
 SNAP = {
     "AMATA": (31400, 27.5), "BBL": (3100, 202.0), "TCAP": (4700, 71.5),
-    "TOA": (13700, 15.7), "SISB": (18400, 10.3), "SECURE": (12100, 14.2),
-    "MOSHI": (2500, 38.75),
+    "PTTEP": (5000, 140.0),
 }
 
 
@@ -24,23 +23,23 @@ def zero_buys(**kw):
 
 def test_case_a_cash_enough_for_all():
     pl = rb.compute_plan(SNAP, 1_000_000)
-    assert round(pl["base"]) == 3_499_055 and round(pl["budget"]) == 825_047
+    assert round(pl["base"]) == 3_525_750 and round(pl["budget"]) == 823_712
     # assert: ผลรอบแรกตรงที่คิดมือ (ก่อนเกลี่ยเศษ)
-    assert pl["buy1"] == dict(AMATA=13100, BBL=700, TCAP=1400, TOA=3000, SISB=7000, SECURE=3300, MOSHI=800)
-    assert round(pl["left1"]) == 201_190
+    assert pl["buy1"] == dict(AMATA=600, BBL=1200, TCAP=5100, PTTEP=1200)
+    assert round(pl["left1"]) == 208_450
 
 
 def test_case_b_short_with_overweight():
     pl = rb.compute_plan(SNAP, 259_217)
-    assert round(pl["base"]) == 2_758_272 and round(pl["scale"], 4) == 0.8978
-    assert pl["buy1"] == zero_buys(AMATA=3300, TCAP=100, SISB=1500, MOSHI=100)
-    assert round(pl["left1"]) == 141_992
+    assert round(pl["base"]) == 2_784_967 and round(pl["scale"], 4) == 0.4123
+    assert pl["buy1"] == zero_buys(BBL=100, TCAP=1200)
+    assert round(pl["left1"]) == 153_217
 
 
 def test_case_c2_all_under_target():
     pl = rb.compute_plan(SNAP, 400_000)
-    assert pl["scale"] == 1.0
-    assert pl["buy1"] == dict(AMATA=5400, BBL=100, TCAP=300, TOA=100, SISB=2700, SECURE=600, MOSHI=300)
+    assert round(pl["scale"], 4) == 0.6577
+    assert pl["buy1"] == dict(AMATA=0, BBL=300, TCAP=2200, PTTEP=100)
 
 
 def test_case_d_cash_below_5pct():
@@ -51,19 +50,19 @@ def test_case_d_cash_below_5pct():
 def test_case_e_offplan_ignored_in_base():
     h = dict(SNAP, TISCO=(18600, 127.0))
     pl = rb.compute_plan(h, 109_217)
-    assert round(pl["base"]) == 2_608_272 and pl["buy"] == zero_buys()
+    assert round(pl["base"]) == 2_634_967 and pl["buy"] == zero_buys()
 
 
 def test_extra_lots_case_b():
-    # assert: เกลี่ยเศษกรณี ข+ค ได้ AMATA +1 ล็อต SISB +1 ล็อต เงินเหลือ 141,992 → 138,212
+    # assert: เกลี่ยเศษกรณี ข ได้ TCAP +1 ล็อต เงินเหลือ 153,217 → 146,067
     pl = rb.compute_plan(SNAP, 259_217)
-    assert pl["extra"] == [("AMATA", 1), ("SISB", 1)]
-    assert pl["buy"]["AMATA"] == 3400 and pl["buy"]["SISB"] == 1600
-    assert round(pl["left"]) == 138_212
+    assert pl["extra"] == [("TCAP", 1)]
+    assert pl["buy"]["TCAP"] == 1300
+    assert round(pl["left"]) == 146_067
 
 
 def test_no_extra_when_lot_exceeds_gap():
-    # assert: กรณี ก เศษของ BBL (19,687) < 1 ล็อต (20,200) → ไม่เกลี่ย (R2 ไม่ซื้อจนเกินเป้า)
+    # assert: กรณี ก ไม่มีตัวไหนมีเศษพอ 1 ล็อต → ไม่เกลี่ย (R2 ไม่ซื้อจนเกินเป้า)
     pl = rb.compute_plan(SNAP, 1_000_000)
     assert pl["extra"] == [] and pl["buy"] == pl["buy1"]
 
@@ -91,7 +90,7 @@ def test_missing_and_empty_base_stop():
 def test_legs_cover_targets_exactly():
     members = [s for legs in rb.LEGS.values() for s in legs]
     assert sorted(members) == sorted(rb.TARGETS) and len(members) == len(set(members))
-    assert rb.LEGS["niwes"] == ["AMATA", "BBL", "TCAP"]
+    assert rb.LEGS["niwes"] == ["AMATA", "BBL", "TCAP", "PTTEP"]
 
 
 def test_random_invariants():

@@ -7,18 +7,14 @@
 """
 import argparse
 
-# เป้า final 2026-05-22 — Niwes 70 (AMATA/BBL/TCAP) + เซียนฮง 25 (TOA/SISB/SECURE/MOSHI) + เงินสด 5
-TARGETS = {
-    "AMATA": 35.0, "BBL": 22.5, "TCAP": 12.5,
-    "TOA": 7.5, "SISB": 7.5, "SECURE": 6.25, "MOSHI": 3.75,
-}
+# เป้า 2026-12-17 — Niwes 95 (AMATA 25 / BBL 25 / TCAP 20 / PTTEP 25) + เงินสด 5 · TOA SISB SECURE MOSHI = นอกแผน ขายรอบจัดพอร์ตถัดไป
+TARGETS = {"AMATA": 25.0, "BBL": 25.0, "TCAP": 20.0, "PTTEP": 25.0}
 CASH_TARGET = 5.0
 LOT = 100
 
 # ขาของหุ้นในแผน — ที่เดียวที่บอกว่าตัวไหนอยู่ขาไหน (holdings_watch อ่านจากนี่)
 LEGS = {
-    "niwes": ["AMATA", "BBL", "TCAP"],
-    "hong": ["TOA", "SISB", "SECURE", "MOSHI"],
+    "niwes": ["AMATA", "BBL", "TCAP", "PTTEP"],
 }
 
 assert abs(sum(TARGETS.values()) + CASH_TARGET - 100) < 1e-9
