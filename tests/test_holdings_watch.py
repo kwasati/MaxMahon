@@ -163,11 +163,11 @@ class RunTest(unittest.TestCase):
             raise RuntimeError("boom")
         if sym == "TCAP":
             return {"symbol": "TCAP.BK", "error": "fetch failed"}
-        return fake_fs(sym, trig=("T1",) if sym == "AMATA" else (), age=30 if sym == "TOA" else 1)
+        return fake_fs(sym, trig=("T1",) if sym == "AMATA" else (), age=30 if sym == "PTTEP" else 1)
 
     def test_failure_does_not_sink_report_and_text_is_clean(self):
         # assert: BBL raises + TCAP error stub -> rows say ดึงข้อมูลไม่ได้ + เหตุ, others present; AMATA T1 -> เปิดทบทวน with question;
-        #         stale TOA warned on top; TISCO off-plan present; cost passed only to the stock that has one; no ซื้อ/ขาย/ควร anywhere
+        #         stale PTTEP warned on top; TISCO off-plan present; cost passed only to the stock that has one; no ซื้อ/ขาย/ควร anywhere
         text, rows, _, _ = hw.run({"AMATA": [27.5]}, builder=self.builder, today="2026-10-09", cfg_path=self.NO_CFG)
         self.assertEqual(len(rows), len(rebalance.TARGETS) + 1)
         self.assertIn("ดึงข้อมูลไม่ได้", text)
@@ -177,9 +177,9 @@ class RunTest(unittest.TestCase):
         self.assertIn("ชั่วคราวหรือถาวร", text)
         self.assertIn("TISCO | นอกแผน", text)
         self.assertTrue(text.split("\n")[2].startswith("⏳ ราคาเก่าเกิน"))
-        self.assertIn("TOA (30 วัน)", text)
+        self.assertIn("PTTEP (30 วัน)", text)
         self.assertEqual(dict(self.calls)["AMATA"], [27.5])
-        self.assertIsNone(dict(self.calls)["SISB"])
+        self.assertIsNone(dict(self.calls)["PTTEP"])
         for w in BANNED:
             self.assertNotIn(w, text)
 
@@ -188,10 +188,10 @@ class RunTest(unittest.TestCase):
         a = hw.run({}, builder=self.builder, today="2026-10-09", cfg_path=self.NO_CFG)[0]
         b = hw.run({}, builder=self.builder, today="2026-10-09", cfg_path=self.NO_CFG)[0]
         self.assertEqual(a, b)
-        fake = lambda syms: {s: {"ok": s != "TOA", "date": "2026-10-08", "close": 1.5, "error": None if s != "TOA" else "no data"} for s in syms}
+        fake = lambda syms: {s: {"ok": s != "PTTEP", "date": "2026-10-08", "close": 1.5, "error": None if s != "PTTEP" else "no data"} for s in syms}
         t = hw.run({}, refresh=True, builder=self.builder, refresher=fake, today="2026-10-09", cfg_path=self.NO_CFG)[0]
         self.assertIn("รีเฟรชราคา:", t)
-        self.assertIn("TOA ไม่ได้ (no data)", t)
+        self.assertIn("PTTEP ไม่ได้ (no data)", t)
 
 
 class RefreshPricesTest(unittest.TestCase):
