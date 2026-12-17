@@ -50,17 +50,34 @@ Section 1's 20 bn cut was the head's own and is dropped. Rule (ours): paid ≥10
 
 | | Price | Cuts ≥10% (all history) | Payout FY2025 | Flag lit | Read |
 |---|---:|---:|---:|---|---|
-| STANLY | 237.00 | 4 | 80% | — | yield 8.4%, growth 15%/yr → deep dive (job-07) |
-| SAPPE | 32.80 | 1 | 69% | T4 | fewest cuts → deep dive (job-08) |
-| SIS | 22.40 | 2 | 49% | — | low payout room → deep dive (job-09) |
-| FTREIT | 12.90 | 1 | 74% | — | REIT, 1 cut → deep dive (job-10) |
+| STANLY | 237.00 | 4 | 80% | — | real FY Mar-2026 DPS 25.00 = 10.7% at 233.00; scenarios -3 / 0 / +3% → `research/stanly-deep-dive-2026-12-16.md` |
+| SAPPE | 32.80 | 1 | 69% | T4 | fewest cuts → deep dive → `research/sappe-deep-dive-2026-12-16.md` |
+| SIS | 22.40 | 2 | 49% | — | low payout room → deep dive → `research/sis-deep-dive-2026-12-16.md` |
+| FTREIT | 12.90 | 1 | 74% | — | REIT, 1 cut → deep dive → `research/ftreit-deep-dive-2026-12-16.md` |
 | SAT | 17.20 | 4 | 93% | — | payout near 100%, cyclical — skip |
 | SYNEX | 8.86 | 4 | 51% | T4 | 4 cuts + T4 — skip |
 | SKR | 8.02 | 3 | 68% | — | yield 3.1%, growth exception only — skip |
 | SAUCE | 41.00 | 2 | 83% | — | mid growth 6% mechanical, payout 83% — skip |
 
-KTC: separate history / management / news study (job-11) → `research/ktc-history-2026-12-15.md`.
+KTC: separate history / management / news study → `research/ktc-history-2026-12-16.md`.
 
 ## 6. For Art to decide
-1. The 4th stock: PTTEP · KTC · or a round-2 name.
+1. The 4th stock: PTTEP · KTC · or a round-2 name (round 2 done → section 7; head prefers PTTEP).
 2. New weights (sketch above) → then `TARGETS` in `scripts/rebalance.py` + F1 in `roadmap/agreed-portfolio-framework.md`.
+
+## 7. After round 2 + KTC history (2026-12-16 · Opus, books `research/<sym>-deep-dive-2026-12-16.md` + `research/ktc-history-2026-12-16.md` · closes of 2026-12-15)
+
+| | Yield today | Scenarios bad/mid/good | DCA mid y10 (grows / flat) | DCA mid y20 (grows / flat) | What decides it |
+|---|---:|---|---|---|---|
+| STANLY | 10.7% (25.00, FY Mar-2026) | −3 / 0 / +3% | 10.0 / 10.0% | 10.0 / 10.0% | payout 108% of normal EPS, FCF 0.73× dividends 2 years, sales −22% since FY Mar-2020, Thai car output −41% since 2013, Japanese brands losing share to Chinese EVs, parent royalty = 24% of profit |
+| SAPPE | 5.4% | 0 / 4 / 7% | 6.6 / 8.0% | 9.8 / 11.8% | export 70%, DPS −22% in FY2025 after the 2024 boom, 9M26 profit −12.9%; 2 plants still being built (2027, 2028–29) |
+| SIS | 5.3% | 0 / 4 / 7% | 6.5 / 7.9% | 9.7 / 11.7% | FY2012 zero dividend (related-party default); 2026 inventory 3.65 → 5.96 bn and short-term loans 1.08 → 3.01 bn; new 10%-of-GP fee to the Lim group |
+| FTREIT | 6.1% | −1 / 2 / 3% | 6.7 / 7.4% | 8.2 / 9.0% | leasehold 19.4% of value runs off 2039–2053; 985 m-unit mandate Jan 2027; tenants overlap AMATA (57% EEC/East); did not cut in 2020 |
+| PTTEP (sec. 4) | 6.2% | 0 / 3 / 5% | 7.2 / 8.3% | 9.7 / 11.2% | oil price; cuts in the same years as AMATA |
+| KTC (sec. 4) | 5.0% | 0 / 4 / 6% | 6.2 / 7.4% | 9.1 / 11.0% | KTC history: the −57% from the 2021 peak is the PE (40× → 10.8×) while EPS +61%; 2025 low = MSCI removal + forced sale of the No. 2 holder's pledged shares; no SEC / court / BOT case found |
+
+Head's read (not an order):
+- STANLY: highest yield, but it is today's payout of ~100% on a flat-to-shrinking business tied to Japanese car makers in Thailand — a 10–20-year monthly buy rests on the trend, and the trend is down. Not the 4th stock.
+- SAPPE / SIS: DCA numbers sit at KTC's level, below PTTEP, with more single-company risk (export swings / thin-margin distribution + 2026 working-capital build). Keep on watch, not the 4th.
+- FTREIT: steady, but lowest growth and shares AMATA's driver (Eastern Seaboard factories).
+- Between the two finalists: KTC history removed the governance fear (the fall was valuation, not the business), but KTC would make financials 65% of the plan. PTTEP has the highest sustainable DCA numbers of all eight and adds a sector the plan lacks; its weak point (cuts in AMATA's bad years) is what the 5% cash is for. Head now prefers **PTTEP**.

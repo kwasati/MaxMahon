@@ -74,3 +74,47 @@
 - For a commodity producer the "abnormal base year" is the commodity price, not only one-offs: compare normal EPS only between years with a similar oil price (PTTEP FY2018 vs FY2025, Dubai 69.2 vs 69.4 → 5.8%/yr; the mechanical windows gave 1.5–21.6%).
   Why: fact-sheet windows 5 y / 10 y start at 2020 / 2015, both oil troughs.
   Evidence: book section 4.1; FRED POILDUBUSDM + World Bank annual file give yearly Dubai in one curl each (the World Bank annual xlsx at the old thedocs URL stops at 2024).
+
+
+## 2026-12-16 job-05-ktc-history (desk maxmahon/5s3t)
+<!-- 5s3t/job-05-ktc-history -->
+- A big price low can come from a shareholder's margin call, not from the company. KTC's 2025 low of 24.00 came from the No. 2 holder's pledged shares (16.3% of KTC pledged in May 2025). Evidence: OR24 p126, kaohooninternational 559986, smartkarma.
+- Year-end PE hides the peak multiple. KTC's year-end PE max was 28.6 (2020), but the daily-close peak was 40x (25 May 2021). Evidence: yfinance daily closes and FS A5 EPS.
+
+
+## 2026-12-16 job-03-dd-sis (desk maxmahon/5s3t)
+<!-- 5s3t/job-03-dd-sis -->
+- what: fact sheet A1 skips a fiscal year with no dividend (SIS FY2012 = 0, loss 738.7 m), so A2 printed "2 cuts" and missed a -100% year
+- why: A1 is built from paid dividends only; a year with no XD has no row, and A2 compares consecutive rows
+- evidence: SIS IR dividend table "2012 No Dividend" (sis.listedcompany.com/dividend_policy.html) vs FS A1 2011 -> 2013; book section 10 row 1 and section 9 row 1
+
+
+## 2026-12-16 job-02-dd-sappe (desk maxmahon/5s3t)
+<!-- 5s3t/job-02-dd-sappe -->
+- What: the fact sheet's T4 flag and its "cash covers 1.0 year" line for SAPPE both ignore money-market funds (Other Short Term Investments 535-620 m) and the one-off factory build (capex 1,418 m in 2024 vs 316 m in 2022).
+- Why: A5/A7 read cash only and print no capex baseline, so a funded one-off build looks like an operating cash failure.
+- Evidence: yfinance balance sheet 2023-2026 (cash + funds 2,532 -> 1,218 -> 1,300 m) and One Report 2025 s1.1.2 board approvals 1,630 m + 750 m; book section 3A and section 9 items 1-2.
+
+
+## 2026-12-16 job-04-dd-ftreit (desk maxmahon/5s3t)
+<!-- 5s3t/job-04-dd-ftreit -->
+- FTREIT fiscal year ends 30 Sep, but the fact sheet groups REIT DPS by calendar year of the operating period: it showed FY2026 as 'incomplete 0.587' when FY2026 was complete (0.7815) and audited.
+  why: set.or.th grouping + yahoo payment dates; the script has no fiscal-year-end field. evidence: DP table vs FS A1 (0.7685 = Jan-Mar 25 + Apr-Jun 25 + Jul-Sep 25 + Oct-Dec 25).
+- For REITs, reported EPS includes property revaluations (FTREIT FY2018 +1,803.6 M) and OCF includes property purchases, so A3/A4 growth and A7 coverage are meaningless; normal EPS = NII (Net Income - Gain On Sale Of Security on yahoo). evidence: book sections 2.2, 10.
+
+
+## 2026-12-16 job-01-dd-stanly (desk maxmahon/5s3t)
+<!-- 5s3t/job-01-dd-stanly -->
+- What: fact sheet groups dividends by "XD before July = previous year", so for a March fiscal year (STANLY) FY "2025" = 12.00 final of FY Mar-2025 + 8.00 interim of FY Mar-2026; the FY Mar-2012 −54% cut was merged away and "paid 13 years" should be 26.
+- Why: fact_sheet.py assumes December year-ends; cache EPS column also does not match cache net profit for STANLY (25.04 vs 1,388 m / 76.625 m = 18.11).
+- Evidence: yahoo dividends with XD dates + company dividend table (thaistanley.com IR) + yfinance lastFiscalYearEnd 2026-03-31; book section 9 items 1–3, section 10.
+
+
+## 2026-12-17 job-06-code-drop-hong-leg (desk maxmahon/5s3t)
+<!-- 5s3t/job-06-code-drop-hong-leg -->
+Docs: ws.mjs file --job needs the full job file path, not the slug (ws ERROR cannot resolve job).
+
+
+## 2026-12-17 job-07-code-targets-pttep (desk maxmahon/5s3t)
+<!-- 5s3t/job-07-code-targets-pttep -->
+ws.mjs file --job <job-file-stem> fails with "cannot resolve job"; and fact_sheet.py --out takes a directory, not a file path.

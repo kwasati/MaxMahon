@@ -17,5 +17,5 @@
 ## อ่านก่อน
 - ขั้นตอน + กติกาจัดพอร์ต: `C:\WORKSPACE\projects\4-MaxMahon\docs\portfolio-rebalance.md`
 - สูตร + เป้า (TARGETS): `C:\WORKSPACE\projects\4-MaxMahon\scripts\rebalance.py`
-- กรอบ 70/25/5 + เป้า + วิธีลงเงิน (F1–F5): `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md`
+- กรอบพอร์ต (หุ้นปันผลนิเวศน์ + เงินสด 5%) + เป้า + วิธีลงเงิน (F1–F5): `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md`
 - ข้อตกลงที่ล็อก: `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-rebalance.md`
