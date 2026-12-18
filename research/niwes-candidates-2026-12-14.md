@@ -1,6 +1,6 @@
 # Niwes candidates for the 4th stock (2026-12-14)
 
-Art's order 2026-12-14: portfolio = AMATA · BBL · TCAP + 1 new dividend stock + 5% cash ("ใช่ หาใหม่สิ"). Procedure: `docs/find-new-stock.md`.
+อาร์ท's order 2026-12-14: portfolio = AMATA · BBL · TCAP + 1 new dividend stock + 5% cash ("ใช่ หาใหม่สิ"). Procedure: `docs/find-new-stock.md`.
 
 Scan: `screen_stocks.py --fresh` → `data/screener_2026-12-14.json` → `reports/scan_2026-12-14.md` · 930 scanned, 120 passed (main 113 / growth exception 7) · prices close 2026-12-11. Fact sheets (no `--cost`): `_archive/desk/2026-12/xd73/facts/<SYM>_2026-12-14.md`.
 

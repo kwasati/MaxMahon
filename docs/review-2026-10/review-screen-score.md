@@ -241,7 +241,7 @@ SPALI.B Property Devel  0 D0 C0 M0 L1 pen -13 cagr 0.016 ccr 0.05 roe15y 0 | SHR
 | กฎ `15-exit-rules.md` Rule 2 | ระบุ "streak ขาด" เป็นเหตุเข้าข่าย — `hard_filter` ไม่มีด่าน streak จึงตรวจไม่ได้ (ข้อ 1) · Rule 1 (thesis change) ไม่มีตัวตรวจอัตโนมัติ (flag ว่าง) · Rule 3 ทำงานได้ (VALUATION_BUBBLE 3×/2×) |
 | Telegram | `.env` มีทั้ง `TELEGRAM_BOT_TOKEN` และ `TELEGRAM_CHAT_ID` (ตรวจแค่ชื่อ key) · `send_alert` ใช้โดย `daily_price_refresh.py:224` (ไม่ใช่ใน scope) · `send_exit_alert` ไม่เคยถูกเรียกจริงเพราะไม่มี high trigger |
 
-**หุ้นที่ Art ถือจริง (AMATA BBL TCAP TOA SISB SECURE MOSHI TISCO) อยู่ใน watchlist ไหม — ใน `user_data.json` มีแค่ TISCO (จาก 8 ตัว):** watchlist ทั้งหมด = `LH.BK METCO.BK QH.BK SAT.BK TISCO.BK` (อัปเดตล่าสุด 2026-04-28) · AMATA/BBL/TCAP มี baseline และผ่านด่านอยู่ แต่ **ไม่ได้อยู่ใน watchlist → ไม่เคยถูกตรวจ exit** · TOA/SISB/SECURE/MOSHI/TISCO ตก FAIL ใน 08-22 (TOA yield 4.9% + P/BV 1.93 · SISB P/BV 2.29 · SECURE market cap 1.3B · MOSHI EPS 3 ปี + P/E 18.6 + P/BV 5.08 · TISCO P/BV 2.35) และ **ไม่มี baseline** (ไม่เคยผ่านด่าน) → ต่อให้ซ่อมบั๊ก FAIL ก็ตรวจ FILTER_DEGRADATION ไม่ได้เพราะ `passed_5555` ไม่เคยเป็น true · ระบบนี้ออกแบบมาจับ "หุ้นที่เคยผ่านแล้วหลุด" ไม่ใช่ "หุ้นที่ Art ถือ"
+**หุ้นที่ อาร์ท ถือจริง (AMATA BBL TCAP TOA SISB SECURE MOSHI TISCO) อยู่ใน watchlist ไหม — ใน `user_data.json` มีแค่ TISCO (จาก 8 ตัว):** watchlist ทั้งหมด = `LH.BK METCO.BK QH.BK SAT.BK TISCO.BK` (อัปเดตล่าสุด 2026-04-28) · AMATA/BBL/TCAP มี baseline และผ่านด่านอยู่ แต่ **ไม่ได้อยู่ใน watchlist → ไม่เคยถูกตรวจ exit** · TOA/SISB/SECURE/MOSHI/TISCO ตก FAIL ใน 08-22 (TOA yield 4.9% + P/BV 1.93 · SISB P/BV 2.29 · SECURE market cap 1.3B · MOSHI EPS 3 ปี + P/E 18.6 + P/BV 5.08 · TISCO P/BV 2.35) และ **ไม่มี baseline** (ไม่เคยผ่านด่าน) → ต่อให้ซ่อมบั๊ก FAIL ก็ตรวจ FILTER_DEGRADATION ไม่ได้เพราะ `passed_5555` ไม่เคยเป็น true · ระบบนี้ออกแบบมาจับ "หุ้นที่เคยผ่านแล้วหลุด" ไม่ใช่ "หุ้นที่ อาร์ท ถือ"
 
 ### ข้อ 6 — ป้ายชุดเก่า `assign_signals` กับชุดใหม่
 
@@ -282,7 +282,7 @@ SPALI.B Property Devel  0 D0 C0 M0 L1 pen -13 cagr 0.016 ccr 0.05 roe15y 0 | SHR
 | Task Scheduler `Max Mahon Weekly` | Windows | `Disabled` (ผล `Get-ScheduledTask`; `_archive\2026-10\README.md` ระบุว่า disable ไว้) |
 | ข้อสังเกต | log server ไม่มีบรรทัดรีเฟรชปันผลรอบ 2026-08-09 เลย (08-02 แล้วข้ามไป 08-16) | `เดา:` server ดับช่วงต้น-กลาง ส.ค. แล้วหยุดจริงหลัง 08-27 (ไม่ได้ตรวจสาเหตุที่ server ดับ) |
 
-ผลต่อการใช้งานปัจจุบัน (Art ใช้ผ่านแชทกับ Claude): ถ้าจะใช้ `screener_2026-08-22.json` ตอบ ต้องรู้ว่าข้อมูลอายุ ~48 วันและเป็นรอบที่ประวัติปันผลสั้นผิดปกติ (คะแนนปันผลต่ำกว่าจริง) · ถ้าจะรัน scan ใหม่ ต้องสั่งมือ `py scripts\screen_stocks.py` ตามด้วย `scan.py` (ใช้เวลา ~20 นาทีตาม log: 09:00→09:19) และรีเฟรช cache ปันผลก่อน
+ผลต่อการใช้งานปัจจุบัน (อาร์ท ใช้ผ่านแชทกับ Claude): ถ้าจะใช้ `screener_2026-08-22.json` ตอบ ต้องรู้ว่าข้อมูลอายุ ~48 วันและเป็นรอบที่ประวัติปันผลสั้นผิดปกติ (คะแนนปันผลต่ำกว่าจริง) · ถ้าจะรัน scan ใหม่ ต้องสั่งมือ `py scripts\screen_stocks.py` ตามด้วย `scan.py` (ใช้เวลา ~20 นาทีตาม log: 09:00→09:19) และรีเฟรช cache ปันผลก่อน
 
 ## 3. จุดผิด / ไม่ตรง spec เรียงตามความแรง
 
@@ -301,7 +301,7 @@ SPALI.B Property Devel  0 D0 C0 M0 L1 pen -13 cagr 0.016 ccr 0.05 roe15y 0 | SHR
 | 9 | กลาง | `fetch_data.py:77-96` | `count_dividend_streak` ข้ามปีที่ขาดใน dict (ไม่ break เมื่อ gap) | CIMBT: ปี {2020,2021,2022,2024,2025} (ไม่มี 2023) → streak = 5; ฟังก์ชันสังเคราะห์ → 5 | streak/ป้าย/NIWES_5555 สูงเกินจริงเมื่อ gap |
 | 10 | กลาง | `screen_stocks.py:63-145` | `min_dividend_streak`, `bonus_pe`, `bonus_pbv` ใน config ไม่ถูกใช้ · `min_eps_positive_years` ใช้ `==` · `assign_signals` hardcode 5/15/1.5 | SCB streak 4 PASS (ไม่มีป้าย NIWES_5555) · ตั้ง min_eps=4 → SCB 5/5 ตก FAIL `EPS positive 5/5` | แก้ config ไม่มีผลตามที่เข้าใจ · doc 13 Adj.1 (ระดับ streak) ค้าง PENDING ไม่ตรงโค้ด |
 | 11 | กลาง | `fetch_data.py:273-290` vs `screen_stocks.py:550` | STRONG/MODERATE ใช้ ROE 12%/8% (ธนาคาร 10%/7%) แต่โบนัสนับเฉพาะ ROE≥15% | ธนาคาร 8 ตัว `roe15y=0` ทุกตัว · SAK STRONG moat = 12 (10 + GM 2, โบนัส 0) · STRONG ทั่วไป ROE 12–14.9% ได้โบนัส 0 | โบนัส moat (สูงสุด +11) เข้าไม่ถึงสำหรับธนาคาร/ROE ปานกลาง · moat เฉลี่ย 1.6/25 |
-| 12 | กลาง | spec `docs\scoring-anchor-spec.md` ตัวอย่างด้านปันผล PTT | เขียน "+2 จาก cagr 2.8%" ขัดกับตารางขั้น (3% ถึงได้ +5) | โค้ด: 6+0−5 = **1** (spec = 3); ที่ cagr 3.0% = 6 | ตัวอย่างใน spec ผิด หรือขาดขั้น 0<x<3% — ต้องให้ Art เคาะ |
+| 12 | กลาง | spec `docs\scoring-anchor-spec.md` ตัวอย่างด้านปันผล PTT | เขียน "+2 จาก cagr 2.8%" ขัดกับตารางขั้น (3% ถึงได้ +5) | โค้ด: 6+0−5 = **1** (spec = 3); ที่ cagr 3.0% = 6 | ตัวอย่างใน spec ผิด หรือขาดขั้น 0<x<3% — ต้องให้ อาร์ท เคาะ |
 | 13 | กลาง | `anchor_scoring.py:207-226` | โบนัส eps_cv / crisis drop ให้แม้ไม่ติด STABLE_BUSINESS/RESILIENT (spec: "ขยาย" ป้ายนั้น) | long_hold>0 โดยไม่มีป้ายใด 14/39 (KBANK BBL SAK KKP SCB SSP TTB QH SAT TCAP AEONTS AP SC SPALI) | ได้ 1–3 คะแนนฟรี ไม่ตรง "extend" |
 | 14 | กลาง | `fetch_data.py:530-541,625` | `dps_cagr`/`dps_5y_cagr` = CAGR ตั้งแต่ปีแรกถึงปีสุดท้ายของประวัติ (รวมปี 2026 ครึ่งเดียว) ไม่ใช่ 5 ปี | ใน 08-22 ประวัติ 5–7 ปีเริ่มจากปีโควิด (CIMBT 0.005→0.059 = +63.8%) · 16/39 ตัวมี cagr ≥15% (เพดานโบนัส +13) | โบนัสปันผลบวมจากฐานต่ำ · ในสแกนปกติ cagr คิดจาก ~27 ปี (ไม่ใช่ 5y ตามชื่อ) |
 | 15 | กลาง | `sector_taxonomy.py:24-26` | Banking/Finance/Insurance อยู่ CYCLICAL → โดน −3 ทุกตัวทั้งที่ spec ถือเป็น sector พิเศษ (ROE/FAKE_PROFIT) | 13/13 ตัวติด CYCLICAL_BUSINESS และถูกหัก −3 · 8 sector ไม่อยู่ทั้งสองชุด | อคติเป็นระบบต่อธนาคาร/ประกัน |
@@ -311,7 +311,7 @@ SPALI.B Property Devel  0 D0 C0 M0 L1 pen -13 cagr 0.016 ccr 0.05 roe15y 0 | SHR
 | 19 | ต่ำ | `screen_stocks.py:472` | `INTERMITTENT` ไม่เช็ค years_paid_in_10y<8 / miss ใน 5 ปีล่าสุด | ติด 0 ใน 45 | ป้ายนี้ไม่แยกหุ้นจ่ายๆหยุดๆ |
 | 20 | ต่ำ | `screen_stocks.py:82-84` | market cap return ก่อน ซ่อนเหตุผลอื่น · market_cap None แสดงเป็น "0.0B" | 662 ตัวมีเหตุผลเดียว | วิเคราะห์ว่าทำไมหุ้นตกยากขึ้น |
 | 21 | ต่ำ | `scan.py:90-99`, `screen_stocks.py:188` | Telegram ส่งเฉพาะ severity high ของ `candidates`; FILTER_DEGRADATION เหตุผลเดียวได้ `medium` | ทดสอบ LH: `severity: medium` | ต่อให้ซ่อม #1 ก็ไม่แจ้ง Telegram |
-| 22 | ต่ำ | spec FAKE_PROFIT ด้าน 2 vs plan | spec ตัวหนังสือ "≥1 ปี" ขัดกับ plan/โค้ด "≥2 ปี" | โค้ด: ocf_neg=1 ไม่ติด, =2 ติด | เอกสารขัดกันเอง ต้องให้ Art เคาะว่าตัวไหนจริง |
+| 22 | ต่ำ | spec FAKE_PROFIT ด้าน 2 vs plan | spec ตัวหนังสือ "≥1 ปี" ขัดกับ plan/โค้ด "≥2 ปี" | โค้ด: ocf_neg=1 ไม่ติด, =2 ติด | เอกสารขัดกันเอง ต้องให้ อาร์ท เคาะว่าตัวไหนจริง |
 | 23 | ต่ำ | `data\screener_2026-08-22.json` | อันดับ 1 = CIMBT yield 15.95% PBV 0.25 ติด `DATA_WARNING` ยังเป็น Top Pick | คะแนน 45 | `เดา:` ข้อมูลผิดปกติ (PBV 0.25 ของแบงก์) ไม่ถูกกันออกจาก Top Picks |
 | 24 | ต่ำ | `_smoke_scoring_v2.py` | เทสฟังก์ชันที่ถูกลบ | ล้ม 6/6 ImportError | เทสเสีย ไม่ตรวจอะไร |
 | 25 | ต่ำ | `anchor_scoring.py:83` | `total_cap` 100 ไม่เคยถูกใช้; เพดานจริง 93 | `TOTAL MAX 93` | คะแนนหน้ารายงานเต็มไม่เกิน 9.3 |

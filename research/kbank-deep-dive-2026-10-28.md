@@ -164,7 +164,7 @@ Both deep cuts had a regulator's hand or a system crisis. KBANK's 2020 cut (−5
 
 ---
 
-## 4. ปันผลเทียบต้นทุน (ปันผลปีนั้น ÷ ต้นทุน) — ก้อนที่ซื้อวันนี้ + ถ้าซื้อทุกเดือน (DCA) · facts only, 7–12% = direction (Art 2026-10-28)
+## 4. ปันผลเทียบต้นทุน (ปันผลปีนั้น ÷ ต้นทุน) — ก้อนที่ซื้อวันนี้ + ถ้าซื้อทุกเดือน (DCA) · facts only, 7–12% = direction (อาร์ท 2026-10-28)
 
 Computed with the fact sheet's own functions (`scripts/fact_sheet.py` `yoc_table` / `dca_table` / `dca_yoc`, run 2026-10-28 from `C:/WORKSPACE/projects/4-MaxMahon` with `sys.path` → `scripts`) so the head can reproduce them by writing the scenarios + `special_dividends` into `config.json` and re-running `fact_sheet.py KBANK --refresh`. Price 245.00 (close 2026-10-27). **Primary base = regular DPS FY2025 12.00** (special excluded, deep-dive rule + DC-2); the sheet's base 14.00 is shown for comparison. Not held → no cost basis; "lump" = a cost equal to today's price (plus the F5-style levels of section 7).
 
@@ -251,7 +251,7 @@ Summary: what makes the dividend disappear (3, 8) is regulator- or crisis-driven
 
 ---
 
-## 6. ธง "ผิดทาง" เฉพาะ KBANK (T1–T6 ปรับให้ธนาคาร — เลขเกณฑ์ กูตั้ง Art เคาะ)
+## 6. ธง "ผิดทาง" เฉพาะ KBANK (T1–T6 ปรับให้ธนาคาร — เลขเกณฑ์ กูตั้ง อาร์ท เคาะ)
 
 | flag | bank measure | value today (source) | opens a review | points to "permanent" | watches belief (D16) | where to read |
 |---|---|---|---|---|---|---|
@@ -286,7 +286,7 @@ Ladder convention copied from BBL's F5 steps (−10 / −20 / −30% of the deep
 
 ---
 
-## 8. น้ำหนักในพอร์ต — ถ้าเติม KBANK แล้วกลุ่มธนาคารโดนพร้อมกันแบบปี 2563 ปันผลรวมหายเท่าไร (Art ตั้งใจ R5 — ไม่เสนอแก้)
+## 8. น้ำหนักในพอร์ต — ถ้าเติม KBANK แล้วกลุ่มธนาคารโดนพร้อมกันแบบปี 2563 ปันผลรวมหายเท่าไร (อาร์ท ตั้งใจ R5 — ไม่เสนอแก้)
 
 - KBANK is not in the plan; weight = 0 today. If added at weight w next to BBL 22.5% and TCAP 12.5%, a 2020-type BOT order (KBANK −50%, BBL −64%, TCAP/TISCO finance also covered by the 2020 letter — BOT20) removes ≈ w × 50% + 22.5% × 64% + (TCAP's cut) of the portfolio's dividend for that year, if every holding yields about the same (arithmetic, ours). Example w = 10%: ≈ 5% + 14.4% + TCAP's share ≈ 20%+ of one year's dividend.
 - Correlation is the point, not KBANK itself: the 2020 experience was a system-wide order; KBANK and BBL recovered in the same 3 years (FS A2 both).
@@ -318,7 +318,7 @@ Ladder convention copied from BBL's F5 steps (−10 / −20 / −30% of the deep
 
 ---
 
-## ค่าที่ต้องจดลง config — Values for config (NOT written — awaiting Art)
+## ค่าที่ต้องจดลง config — Values for config (NOT written — awaiting อาร์ท)
 
 The head writes this into `config.json` (this job did not touch it). Form follows `docs/deep-dive.md` step 3. After writing, re-run `fact_sheet.py KBANK --refresh` so A1/A3/A4/A12 pick the values up.
 

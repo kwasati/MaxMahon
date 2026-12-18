@@ -1,7 +1,7 @@
 # ข้อตกลง: กฎ scan
 ใบของ `C:\WORKSPACE\projects\4-MaxMahon\ROADMAP.md` · สร้าง 2026-10-07
 
-## ข้อตกลงที่ล็อก (รหัส · ข้อความ · วันที่ + คำ Art)
+## ข้อตกลงที่ล็อก (รหัส · ข้อความ · วันที่ + คำ อาร์ท)
 ไม่มีวันที่ในไฟล์เดิม · คัดตัวอักษรเดิม · ต้นทางก่อนแก้ 2026-10-07
 - S1 scan pipeline ต้อง deterministic ห้ามเอา AI มาตัดสินใจในสายนี้ — เดิม `C:\WORKSPACE\projects\4-MaxMahon\CLAUDE.md` บรรทัด 14
 - S2 S3 (กันโค้ด Hong Lens แตะฝั่ง Niwes) เลิกใช้ 2026-12-14 — เลิกขาเซียนฮง (F8 ใน `C:\WORKSPACE\projects\4-MaxMahon\roadmap\agreed-portfolio-framework.md`)

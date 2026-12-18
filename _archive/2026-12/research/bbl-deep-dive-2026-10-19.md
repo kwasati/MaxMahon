@@ -154,7 +154,7 @@ Both deep cuts had a regulator's hand. BBL's low payout (28% in 2020, FS A12) is
 
 ---
 
-## 4. ปันผลเทียบต้นทุน (ปันผลปีนั้น ÷ ต้นทุน) — ก้อนที่ถืออยู่ + ถ้าซื้อทุกเดือน (DCA) · facts only, target 7–12% parked (Art 2026-10-18)
+## 4. ปันผลเทียบต้นทุน (ปันผลปีนั้น ÷ ต้นทุน) — ก้อนที่ถืออยู่ + ถ้าซื้อทุกเดือน (DCA) · facts only, target 7–12% parked (อาร์ท 2026-10-18)
 
 Computed with the fact sheet's own functions (`scripts/fact_sheet.py` `yoc_table` / `dca_yoc`, run from `files/` on 2026-10-19) so the head can reproduce them by writing the scenarios into `config.json` and re-running `fact_sheet.py BBL --refresh --cost BBL=172.10`. Base DPS = FY2025 10.00 · price 186.00 (close 2026-10-15) · cost 172.10.
 
@@ -231,7 +231,7 @@ Summary: what makes the dividend disappear permanently (4, 6) is low-probability
 
 ---
 
-## 6. ธง "ผิดทาง" เฉพาะ BBL (T1–T6 ปรับให้ธนาคาร — เลขเกณฑ์ กูตั้ง Art เคาะ)
+## 6. ธง "ผิดทาง" เฉพาะ BBL (T1–T6 ปรับให้ธนาคาร — เลขเกณฑ์ กูตั้ง อาร์ท เคาะ)
 
 | flag | bank measure | value today (source) | opens a review | points to "permanent" | watches belief (D16) | where to read |
 |---|---|---|---|---|---|---|
@@ -256,7 +256,7 @@ FS flags on 2026-10-19: T1 ✅ not tripped · T2 ✅ not tripped (config mid 4.0
 
 ---
 
-## 8. น้ำหนักในพอร์ต — ถ้ากลุ่มธนาคารโดนพร้อมกันแบบปี 2563 ปันผลรวมหายเท่าไร (Art ตั้งใจ R5 — ไม่เสนอแก้)
+## 8. น้ำหนักในพอร์ต — ถ้ากลุ่มธนาคารโดนพร้อมกันแบบปี 2563 ปันผลรวมหายเท่าไร (อาร์ท ตั้งใจ R5 — ไม่เสนอแก้)
 
 - BBL = 22.5% of the plan (job). A 2020-size cut (−64%) on BBL alone removes ≈ 22.5% × 64% ≈ **14% of the portfolio's dividend** for that year, if every holding yields about the same (arithmetic, ours).
 - A 2020-type order hits every Thai bank/finance name at once: in 2020 BOT's letter covered all commercial banks (BOT20); TCAP and TISCO are finance too (D17). The 2020 experience: BBL −64%, recovered in 3 years (FS A2).

@@ -51,7 +51,7 @@ What TCAP is today (OR p145, p321 · SN · Q2):
 
 Confidence: high that the dividend history, FY2025 normal profit and the ttb bank numbers are right (2–3 sources agree) · medium on the growth scenarios (depend on ttb profit and on whether ttb's share cancellations lift TCAP's stake) · what would change the answer fastest: ttb's Q3/2026 (20 Oct 2026) and TCAP's buyback report by 16 Feb 2027.
 
-Decisions for Art and the head (not taken here): (a) accept "TCAP = ttb ~74%" and therefore watch ttb's T-flags as TCAP's lead flags (section 6); (b) whether DCA continues at yield <5% under C3 or pauses (section 7 gives the price ladder); (c) write `normal_eps` 7.32 (FY2025) and 5.36 (FY2019) and the 1.5/4/7% scenarios into `config.json` (section "ค่าที่ต้องจดลง config").
+Decisions for อาร์ท and the head (not taken here): (a) accept "TCAP = ttb ~74%" and therefore watch ttb's T-flags as TCAP's lead flags (section 6); (b) whether DCA continues at yield <5% under C3 or pauses (section 7 gives the price ladder); (c) write `normal_eps` 7.32 (FY2025) and 5.36 (FY2019) and the 1.5/4/7% scenarios into `config.json` (section "ค่าที่ต้องจดลง config").
 
 ---
 
@@ -177,7 +177,7 @@ Labels: `เลข` = from numbers · `คน` = our judgement · confidence hig
 | D14 price reasonable? | PE **11.2** on FY2025 EPS 7.39, 11.3 on normal 7.32, **9.9** on TTM 8.33 (Y) — PE <10 (P3, weak evidence) passes only on TTM. PBV **1.03** (BV 79.88, Y) / 1.10 (FS formula) vs own 10-year year-end range 0.58–1.09 → above every year-end since 2017 (FS A10). Yield 4.2% at the 10th percentile of its own history; FS label **แพงเทียบตัวเอง** (our 25% rule). Our "fall 20–30%" ladder: 66.00 → yield 5.3% (back above C1), 57.75 → 6.1% (≈ end-2025 level). SN: at 30 Dec 2025 TCAP PE 8.49 / PBV 0.78 / yield 5.67% vs bank sector 8.32 / 0.75 / 5.93% — TCAP was priced like a bank then; today it trades above the bank sector on PBV (BBL 0.61, KBANK 0.98, SCB 1.03, Y). | FS A10 · Y · SN | เลข+คน | high |
 | D15 what we want to believe | See the table in section 5 — five beliefs, each with counter-evidence and a falsifier tied to a T-flag; includes "Niwes holds TCAP". | section 5 | คน | — |
 | D16 "wrong-way" flags for this stock | See section 6 — T1–T6 adapted to a bank holding, each mapped to a D15 belief. | section 6 | เลข+คน | — |
-| D17 fit to add? concentration? | TCAP is 12.5% of the plan, Niwes leg = AMATA 35 / BBL 22.5 / TCAP 12.5 (`scripts/rebalance.py` TARGETS); TISCO off-plan. Financials in plan = BBL + TCAP = **35%**, more with TISCO. TCAP adds ttb (retail/auto bank), truck HP and non-life insurance — overlapping BBL only at the "Thai bank" macro level (rates, loan growth, BoT dividend caps). Art does not use the 5-stocks/5-industries rule (NP F1, 2026-10-19) — this row only states the overlap. | rebalance.py · NP F1 | เลข+คน | high |
+| D17 fit to add? concentration? | TCAP is 12.5% of the plan, Niwes leg = AMATA 35 / BBL 22.5 / TCAP 12.5 (`scripts/rebalance.py` TARGETS); TISCO off-plan. Financials in plan = BBL + TCAP = **35%**, more with TISCO. TCAP adds ttb (retail/auto bank), truck HP and non-life insurance — overlapping BBL only at the "Thai bank" macro level (rates, loan growth, BoT dividend caps). อาร์ท does not use the 5-stocks/5-industries rule (NP F1, 2026-10-19) — this row only states the overlap. | rebalance.py · NP F1 | เลข+คน | high |
 | D18 | n/a — AMATA only | — | — | — |
 
 ---

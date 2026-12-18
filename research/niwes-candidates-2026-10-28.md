@@ -1,6 +1,6 @@
 # Niwes-leg candidates KBANK · KTC · HMPRO vs AMATA · BBL · TCAP (2026-10-28)
 
-Art's order (via Karl/Hermes, 2026-10-28): "ทำเลย deep dive พวกนี้" — the 3 candidates from `research/niwes-keep-or-cut-2026-10-28.md` section 3.
+อาร์ท's order (via Karl/Hermes, 2026-10-28): "ทำเลย deep dive พวกนี้" — the 3 candidates from `research/niwes-keep-or-cut-2026-10-28.md` section 3.
 Question: can Art hold and DCA every month forever (10–20 y)? · 7–12% is a direction, not a cut-off · no buy/sell order (R6) · config / `rebalance.py` untouched.
 
 Books (D1–D18 + T1–T6, sources + dates inside): `research/kbank-deep-dive-2026-10-28.md` · `research/ktc-deep-dive-2026-10-28.md` · `research/hmpro-deep-dive-2026-10-28.md` · holdings: `research/<sym>-deep-dive-2026-10-19.md`.

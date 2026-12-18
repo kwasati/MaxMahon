@@ -173,7 +173,7 @@ Both the deep hole and the flat year were credit-cycle or regulator events; neit
 
 ---
 
-## 4. ปันผลเทียบต้นทุน (ปันผลปีนั้น ÷ ต้นทุน) — ก้อน + ถ้าซื้อทุกเดือน (DCA) · facts only, 7–12% is a direction (Art 2026-10-28)
+## 4. ปันผลเทียบต้นทุน (ปันผลปีนั้น ÷ ต้นทุน) — ก้อน + ถ้าซื้อทุกเดือน (DCA) · facts only, 7–12% is a direction (อาร์ท 2026-10-28)
 
 Computed with the fact sheet's own functions (`scripts/fact_sheet.py` `yoc_table` / `dca_table` / `dca_yoc` / `required_growth`, imported inline on 2026-10-28) so the head can reproduce them by writing the scenarios into `config.json` and re-running `fact_sheet.py KTC --refresh`. Base DPS = FY2025 1.77 · price 35.00 (close 2026-10-27) · no holding cost (candidate) → cost levels = today's price + the three cheap-ladder levels of section 7 (29.50 / 27.00 / 24.50). Same rule as FS A4: DPS grows at the scenario rate from the last full-year dividend; DCA = equal money every month for 10 years, then hold; price grows with the dividend / price flat.
 
@@ -258,7 +258,7 @@ Summary: what breaks the dividend permanently (2, 4) is regulatory and slow and 
 
 ---
 
-## 6. ธง "ผิดทาง" เฉพาะ KTC (T1–T6 ปรับให้ผู้ให้สินเชื่อรายย่อย — เลขเกณฑ์ กูตั้ง Art เคาะ)
+## 6. ธง "ผิดทาง" เฉพาะ KTC (T1–T6 ปรับให้ผู้ให้สินเชื่อรายย่อย — เลขเกณฑ์ กูตั้ง อาร์ท เคาะ)
 
 | flag | lender measure | value today (source) | opens a review | points to "permanent" | watches belief (D16) | where to read |
 |---|---|---|---|---|---|---|
@@ -325,7 +325,7 @@ Guards, same as F5: one third of the ammo per step · only when the fall is mark
 
 ---
 
-## ค่าที่ต้องจดลง config (NOT written — awaiting Art)
+## ค่าที่ต้องจดลง config (NOT written — awaiting อาร์ท)
 
 The head writes this into `config.json` (this job does not touch it). Form follows `docs/deep-dive.md` step 3 (value + `_source` + `_as_of`). After writing, re-run `fact_sheet.py KTC --refresh` so A3/A4/A12 and the T2/C2 flags pick the values up.
 

@@ -1,6 +1,6 @@
 # Niwes leg — keep or cut? AMATA · BBL · TCAP (2026-10-28)
 
-Art's order (via Karl/Hermes, 2026-10-28): "วิเคราะห์หุ้น 3 ตัวหลักแนวทาง niwes ว่าควรไปต่อจริงๆใช่ไหม? หรือควรคัทแล้วไปซื้อหุ้นอื่น (นั่นหมายถึงต้องไปค้นหาหุ้นอื่นที่ดีกว่าเข้ามา)"
+อาร์ท's order (via Karl/Hermes, 2026-10-28): "วิเคราะห์หุ้น 3 ตัวหลักแนวทาง niwes ว่าควรไปต่อจริงๆใช่ไหม? หรือควรคัทแล้วไปซื้อหุ้นอื่น (นั่นหมายถึงต้องไปค้นหาหุ้นอื่นที่ดีกว่าเข้ามา)"
 
 Frame used (Art): DCA every month forever, hold 10–20 y · 7–12% yield-on-cost is a **direction**, not a cut-off · sell only when "wrong track" (F3: DPS down 2 years running → review temporary vs permanent) · system numbers first, judgement after · no buy/sell order (R6).
 

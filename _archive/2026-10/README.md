@@ -1,6 +1,6 @@
 # _archive\2026-10 — เก็บเมื่อ 2026-10-07
 
-- Art 2026-10-07: "ตัวหน้า web+server ที่เปิดรันไว้ก็ไม่ได้ใช้เลย อยากให้เอาไปเก็บทั้งหมด" · สคริปต์ใน `scripts\` ยังใช้ — เปลี่ยนมาคุยกับ Claude ผ่านแชทแทน
+- อาร์ท 2026-10-07: "ตัวหน้า web+server ที่เปิดรันไว้ก็ไม่ได้ใช้เลย อยากให้เอาไปเก็บทั้งหมด" · สคริปต์ใน `scripts\` ยังใช้ — เปลี่ยนมาคุยกับ Claude ผ่านแชทแทน
 - ย้ายด้วย `git mv` มาจาก root ของ `C:\WORKSPACE\projects\4-MaxMahon`: `server\` `web\` `max-server.bat` `mockup\` `web-v6-mockup\` `DESIGN.md` (design ของหน้าเว็บ) · `docs\auth-setup.md` `docs\archive\` (→ `docs-archive\`) `docs\plans\` (→ `plans\`) `docs\ui-modernize-screenshots\` · `scripts\_archive\` (→ `scripts\_archive\`) · `scripts\_smoke_filter_status.py` (import `server.app`) · `tmp\` · `research\` ที่ไม่มีใครชี้ 10 รายการ (→ `research\`)
 - `..\2026-04\portfolio-simulator-builder-2026-04-25\` ย้ายมาจาก `_archive\` โดยตรง (จัดตามโครง `_archive\<yyyy-mm>\`)
 - เปิด server กลับ: ย้าย `server\` `web\` `max-server.bat` กลับ root ของ project · `scripts\_smoke_filter_status.py` กลับ `scripts\` · `max-server.bat` มี path เต็ม `C:\WORKSPACE\projects\4-MaxMahon` · server โหลด `C:/WORKSPACE/.env` · Task Scheduler `Max Mahon Weekly` ถูก disable ไว้
@@ -30,7 +30,7 @@
 - path ที่อ้างในไฟล์ใต้ `research\` `hong-lens\research\` ถูกแก้ให้ชี้มาที่นี่แล้ว · `docs\review-2026-10\` ไม่แก้ (บันทึกมีวันที่)
 - เอากลับ: `git mv` ไฟล์กลับที่เดิม แล้วแก้ path ที่อ้างในไฟล์ `research\*-2026-10-09.md` `hong-lens\research\_deep_*_2026-10-09.md` `hong-lens\research\_master_hong-lens_2026-05-21.md` กลับ
 
-## เก็บเพิ่ม 2026-10-09 (ปิดงานแท็บ — Art: "อะไรที่เก่าไม่ได้ใช้แล้วก็เก็บไปซะ จะได้ไม่ งง")
+## เก็บเพิ่ม 2026-10-09 (ปิดงานแท็บ — อาร์ท: "อะไรที่เก่าไม่ได้ใช้แล้วก็เก็บไปซะ จะได้ไม่ งง")
 
 - เหตุ: ไฟล์ที่ไม่มีไฟล์ที่ยังใช้อยู่ชี้ถึง ตามตารางสำรวจ `docs\review-2026-10\docs-survey.md` (ตารางนั้นเป็นสภาพก่อนเก็บรอบนี้)
 - ย้ายเข้า `docs\` (ในโฟลเดอร์นี้): `foreign-investment\` ทั้งโฟลเดอร์ 8 ไฟล์ (แผนลงทุนต่างประเทศ — ไม่มีใครนอกโฟลเดอร์ชี้) · `RESEARCH-LESSONS.md` (บทเรียนที่อ้างงานวิจัยรุ่น พ.ค. 2026 กับสูตรคะแนนที่ถอดแล้ว) · `research-thai-stock-data-sources.md` (งานค้นแหล่งข้อมูลรุ่นแรก — ของที่ใช้ = `docs\data-sources-guide.md`)

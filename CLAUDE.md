@@ -1,6 +1,6 @@
 # Max Mahon
 
-ชุดสคริปต์คัดหุ้นไทยแนวนิเวศน์ (Dividend-First) + จัดพอร์ต — Art ใช้ผ่านแชทกับ Claude (web + server เก็บแล้ว)
+ชุดสคริปต์คัดหุ้นไทยแนวนิเวศน์ (Dividend-First) + จัดพอร์ต — อาร์ท ใช้ผ่านแชทกับ Claude (web + server เก็บแล้ว)
 
 ## Commands
 - สแกนทั้งตลาด (2 ขั้น · ตั้ง `PYTHONUTF8=1` · ไม่มีตัวตั้งเวลา รันเมื่อจะใช้ · ราว 9 นาที · รีเฟรชราคาทั้งตลาดเองก่อนสแกน ปิดด้วย `--no-refresh` · `--fresh` ดึงข้อมูลใหม่ไม่ใช้ cache ของวัน ราว 60 นาที): `py C:\WORKSPACE\projects\4-MaxMahon\scripts\screen_stocks.py` → `data\screener_<วันที่>.json` แล้ว `py C:\WORKSPACE\projects\4-MaxMahon\scripts\scan.py` → `reports\scan_<วันที่>.md` · ผลบอกแค่ผ่านด่านทางไหน + ธง ไม่มีคะแนน
@@ -12,11 +12,11 @@
 
 ## Rules
 - scan pipeline ต้อง deterministic ห้ามเอา AI มาตัดสินใจในสายนี้
-- เลิกขาเซียนฮงแล้ว (F8 · Art 2026-12-14) — เหลือหุ้นปันผลแนวนิเวศน์อย่างเดียว · ไม่สแกน / deep dive / ซื้อหุ้นขาเซียนฮง · หุ้นเดิม TOA SISB SECURE MOSHI ขายแล้ว 2026-12-17
-- ไม่มีคะแนน 0–100 แล้ว (ถอด 2026-10-09) — algo ทำแค่ด่านคัด + ใบข้อเท็จจริง + ธง · คะแนน / คำตัดสินเป็นของ Art กับหัวหลัง deep dive ตามแม่แบบ D1–D18 ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md`
+- เลิกขาเซียนฮงแล้ว (F8 · อาร์ท 2026-12-14) — เหลือหุ้นปันผลแนวนิเวศน์อย่างเดียว · ไม่สแกน / deep dive / ซื้อหุ้นขาเซียนฮง · หุ้นเดิม TOA SISB SECURE MOSHI ขายแล้ว 2026-12-17
+- ไม่มีคะแนน 0–100 แล้ว (ถอด 2026-10-09) — algo ทำแค่ด่านคัด + ใบข้อเท็จจริง + ธง · คะแนน / คำตัดสินเป็นของ อาร์ท กับหัวหลัง deep dive ตามแม่แบบ D1–D18 ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md`
 - หลักนิเวศน์ที่ใช้อ้างได้ = `C:\WORKSPACE\projects\4-MaxMahon\docs\niwes-principles.md` (ทุกข้อมีแหล่ง + ป้ายว่าพูดจริงหรือเราตั้งเอง) — ไฟล์ใน `docs\niwes\` ที่ติดป้าย ⛔ ห้ามอ้างเป็นคำนิเวศน์
-- งานประจำ 3 อย่าง (F7 · Art 2026-12-14) ทำตามเอกสารไม่ต้องถาม: Art ส่งรูปพอร์ต Streaming (2 พอร์ต จัดแผนเดียวกัน) → `C:\WORKSPACE\projects\4-MaxMahon\docs\portfolio-rebalance.md` · สั่ง scan หาหุ้นใหม่ → `C:\WORKSPACE\projects\4-MaxMahon\docs\find-new-stock.md` · สั่งวิเคราะห์หุ้นในพอร์ต ถือต่อ / ตัด → ท่อน "รอบทบทวนทั้งพอร์ต" ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md`
-- Art สั่ง deep dive หุ้น → ทำตาม `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md` (Opus · คิด 2 มุม: ก้อนที่ถืออยู่ + DCA ทุกเดือน 10 ปี)
+- งานประจำ 3 อย่าง (F7 · อาร์ท 2026-12-14) ทำตามเอกสารไม่ต้องถาม: อาร์ท ส่งรูปพอร์ต Streaming (2 พอร์ต จัดแผนเดียวกัน) → `C:\WORKSPACE\projects\4-MaxMahon\docs\portfolio-rebalance.md` · สั่ง scan หาหุ้นใหม่ → `C:\WORKSPACE\projects\4-MaxMahon\docs\find-new-stock.md` · สั่งวิเคราะห์หุ้นในพอร์ต ถือต่อ / ตัด → ท่อน "รอบทบทวนทั้งพอร์ต" ใน `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md`
+- อาร์ท สั่ง deep dive หุ้น → ทำตาม `C:\WORKSPACE\projects\4-MaxMahon\docs\deep-dive.md` (Opus · คิด 2 มุม: ก้อนที่ถืออยู่ + DCA ทุกเดือน 10 ปี)
 - `data\` `reports\` `config.json` `user_data.json` สคริปต์อ่าน/เขียนตอนรัน — ห้ามย้าย ห้ามเปลี่ยนชื่อ
 
 ## → ลูก

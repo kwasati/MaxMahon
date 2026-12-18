@@ -1,6 +1,6 @@
 # ตารางสำรวจ docs\ + research\ ที่เหลือ — job-04-docs-index-tree
 
-สำรวจ 2026-10-09 หลังย้ายข้อ 1 (16 ไฟล์ → `_archive\2026-10\`) · งานนี้ไม่ย้ายของในตารางนี้ รอ Art เคาะรอบถัดไป
+สำรวจ 2026-10-09 หลังย้ายข้อ 1 (16 ไฟล์ → `_archive\2026-10\`) · งานนี้ไม่ย้ายของในตารางนี้ รอ อาร์ท เคาะรอบถัดไป
 วิธีหา "ใครชี้": ค้นชื่อไฟล์เปล่า + path เต็ม (`/` และ `\`) ใน .md .py .json .txt .mjs .bat .csv ทั้ง project (ไม่รวม `.git` `_archive` `data`) + `C:\WORKSPACE\_shared` · แสดงสูงสุด 3 ที่แรก (+N = ที่เหลือ) · ชื่อไฟล์ซ้ำกันข้ามโฟลเดอร์ (`00-index.md` `00-sources.md`) นับเฉพาะ path ที่มีชื่อโฟลเดอร์แม่ หรืออยู่โฟลเดอร์เดียวกับผู้ชี้ → บางแถวอาจมีผู้ชี้เกินจริงเล็กน้อย
 
 | path | ใครชี้ (ไฟล์:บรรทัด) | แก้ล่าสุด | git track | เสนอ | เหตุ |
@@ -34,7 +34,7 @@
 | `docs\niwes\11-current-portfolio.md` | `docs\niwes-principles.md:110`, `docs\foreign-investment\00-index.md:30`, `docs\foreign-investment\02-vietnam-direct.md:220` +3 | 2026-04-20 | ใช่ | คง | corpus นิเวศน์ฐานข้อมูล · 00-index.md ชี้ครบ · แก้ป้ายผิดแล้วรอบนี้ |
 | `docs\niwes\12-recent-views-2025-2026.md` | `docs\niwes\00-index.md:28` | 2026-04-20 | ใช่ | คง | corpus นิเวศน์ฐานข้อมูล · 00-index.md ชี้ครบ · แก้ป้ายผิดแล้วรอบนี้ |
 | `docs\portfolio-rebalance.md` | `CLAUDE.md:18`, `README.md:21`, `ROADMAP.md:20` +8 | 2026-10-09 | ใช่ | คง | ใช้อยู่ · มีดัชนีชี้ (CLAUDE.md / README.md / CHANGELOG) |
-| `docs\research-thai-stock-data-sources.md` | `CHANGELOG.md:503` | 2026-04-23 | ใช่ | คง | ผู้ชี้คือ CHANGELOG เท่านั้น (ไม่ใช่ดัชนี) · เป็นสำรวจแหล่งข้อมูล ใกล้ data-sources-guide.md → ถ้า Art เห็นซ้ำ ให้ archive |
+| `docs\research-thai-stock-data-sources.md` | `CHANGELOG.md:503` | 2026-04-23 | ใช่ | คง | ผู้ชี้คือ CHANGELOG เท่านั้น (ไม่ใช่ดัชนี) · เป็นสำรวจแหล่งข้อมูล ใกล้ data-sources-guide.md → ถ้า อาร์ท เห็นซ้ำ ให้ archive |
 | `docs\review-2026-10\niwes-vs-system.md` | `docs\niwes-principles.md:128`, `docs\RESEARCH-LESSONS.md:44`, `docs\niwes\00-index.md:58` +1 | 2026-10-09 | ใช่ | คง | บันทึก review มีวันที่ · CLAUDE.md ชี้ท่อน docs\review-2026-10\ · roadmap ชี้ |
 | `docs\review-2026-10\review-data-layer.md` | `docs\review-2026-10\system-gap.md:5`, `roadmap\queue-scripts-review.md:6`, `roadmap\queue-selection-rebuild.md:32` | 2026-10-09 | ใช่ | คง | บันทึก review มีวันที่ · CLAUDE.md ชี้ท่อน docs\review-2026-10\ · roadmap ชี้ |
 | `docs\review-2026-10\review-portfolio-misc.md` | `docs\review-2026-10\system-gap.md:5`, `roadmap\queue-rebalance-formula-check.md:6`, `roadmap\queue-scripts-review.md:6` +2 | 2026-10-09 | ใช่ | คง | บันทึก review มีวันที่ · CLAUDE.md ชี้ท่อน docs\review-2026-10\ · roadmap ชี้ |
@@ -73,11 +73,11 @@
 | `research\refs\setsmart-2026-05-20\PTTEP-4-cashflow-ratio-shareholders.png` | `research\_4stocks_deepdive_setsmart_2026-05-20.md:263` | 2026-05-21 | ใช่ | archive พร้อมกลุ่ม _4stocks | ภาพ SETSMART ประกอบ _4stocks_deepdive (ผู้ชี้ _4stocks:256 ชี้โฟลเดอร์) · ย้ายพร้อมไฟล์นั้น |
 | `research\refs\setsmart-2026-05-20\UNCLEAR-1-financial-ratio-shareholders.png` | `research\_4stocks_deepdive_setsmart_2026-05-20.md:264` | 2026-05-21 | ใช่ | archive พร้อมกลุ่ม _4stocks | ภาพ SETSMART ประกอบ _4stocks_deepdive (ผู้ชี้ _4stocks:256 ชี้โฟลเดอร์) · ย้ายพร้อมไฟล์นั้น |
 | `research\refs\setsmart-2026-05-20\UNCLEAR-2-cashflow-ratio-shareholders.png` | `research\_4stocks_deepdive_setsmart_2026-05-20.md:265` | 2026-05-21 | ใช่ | archive พร้อมกลุ่ม _4stocks | ภาพ SETSMART ประกอบ _4stocks_deepdive (ผู้ชี้ _4stocks:256 ชี้โฟลเดอร์) · ย้ายพร้อมไฟล์นั้น |
-| `research\refs\setsmart-xls-2026-05-21\companyprofile_excel_amata.xls` | ไม่มี | 2026-05-21 | ใช่ | คง | ข้อมูลดิบ AMATA — deep dive AMATA ล่าสุดอาจเปิดซ้ำ · ไม่มีใครชี้ (Art เคาะว่าจะเก็บเข้า archive ไหม) |
+| `research\refs\setsmart-xls-2026-05-21\companyprofile_excel_amata.xls` | ไม่มี | 2026-05-21 | ใช่ | คง | ข้อมูลดิบ AMATA — deep dive AMATA ล่าสุดอาจเปิดซ้ำ · ไม่มีใครชี้ (อาร์ท เคาะว่าจะเก็บเข้า archive ไหม) |
 | `research\refs\setsmart-xls-2026-05-21\companyprofile_excel_bbl.xls` | `research\_full_BBL_2026-05-21.md:611` | 2026-05-21 | ใช่ | archive พร้อมกลุ่ม BBL | _full_BBL_2026-05-21.md:611 ชี้ · ย้ายพร้อมไฟล์นั้น |
 | `research\refs\setsmart-xls-2026-05-21\companyprofile_excel_htc.xls` | ไม่มี | 2026-05-21 | ใช่ | archive | ไม่มีใครชี้ · หุ้น HTC/PTTEP ไม่อยู่ในพอร์ต/แผน |
 | `research\refs\setsmart-xls-2026-05-21\companyprofile_excel_pttep.xls` | ไม่มี | 2026-05-21 | ใช่ | archive | ไม่มีใครชี้ · หุ้น HTC/PTTEP ไม่อยู่ในพอร์ต/แผน |
-| `research\refs\setsmart-xls-2026-05-21\factsheet_excel_amata.xls` | ไม่มี | 2026-05-21 | ใช่ | คง | ข้อมูลดิบ AMATA — deep dive AMATA ล่าสุดอาจเปิดซ้ำ · ไม่มีใครชี้ (Art เคาะว่าจะเก็บเข้า archive ไหม) |
+| `research\refs\setsmart-xls-2026-05-21\factsheet_excel_amata.xls` | ไม่มี | 2026-05-21 | ใช่ | คง | ข้อมูลดิบ AMATA — deep dive AMATA ล่าสุดอาจเปิดซ้ำ · ไม่มีใครชี้ (อาร์ท เคาะว่าจะเก็บเข้า archive ไหม) |
 | `research\refs\setsmart-xls-2026-05-21\factsheet_excel_bbl.xls` | `research\_full_BBL_2026-05-21.md:611` | 2026-05-21 | ใช่ | archive พร้อมกลุ่ม BBL | _full_BBL_2026-05-21.md:611 ชี้ · ย้ายพร้อมไฟล์นั้น |
 | `research\refs\setsmart-xls-2026-05-21\factsheet_excel_htc.xls` | ไม่มี | 2026-05-21 | ใช่ | archive | ไม่มีใครชี้ · หุ้น HTC/PTTEP ไม่อยู่ในพอร์ต/แผน |
 | `research\refs\setsmart-xls-2026-05-21\factsheet_excel_pttep.xls` | ไม่มี | 2026-05-21 | ใช่ | archive | ไม่มีใครชี้ · หุ้น HTC/PTTEP ไม่อยู่ในพอร์ต/แผน |
@@ -86,7 +86,7 @@
 
 สรุปข้อเสนอ: archive 4 · archive (ทั้งโฟลเดอร์) 8 · archive พร้อมกลุ่ม BBL 2 · archive พร้อมกลุ่ม _4stocks 18 · archive หลัง deep dive BBL/TCAP จบ 8 · คง 34 · ย้ายไป hong-lens\research\ 2
 
-## เรื่องที่ Art ต้องเคาะ
+## เรื่องที่ อาร์ท ต้องเคาะ
 - `docs\foreign-investment\` 8 ไฟล์: archive ทั้งโฟลเดอร์ ไหม (ไม่มีใครนอกโฟลเดอร์ชี้)
 - กลุ่ม BBL / TCAP / SCB / `_4stocks` / `_session_summary` / `_niwes_5axis` + `research\refs\`: archive เมื่อ deep dive BBL/TCAP จบ (ต้องแก้ path ใน RESEARCH-LESSONS:56,75 + niwes-principles:5)
 - `hong-v5-rerun.*` ย้ายเข้า `hong-lens\research\` ไหม
