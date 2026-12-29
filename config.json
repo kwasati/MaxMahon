@@ -47,8 +47,8 @@
   },
   "holdings": {
     "off_plan": ["TISCO"],
-    "costs": {"AMATA": 26.21, "BBL": 172.26, "PTTEP": 140.30, "TCAP": 64.12, "TISCO": 103.16},
-    "costs_as_of": "2026-12-24",
+    "costs": {"AMATA": 26.14, "BBL": 172.26, "PTTEP": 140.30, "TCAP": 64.12, "TISCO": 103.16},
+    "costs_as_of": "2026-12-29",
     "yoc_year": 10,
     "growth_scenarios": {
       "AMATA": {"bad": 0.0, "mid": 0.05, "good": 0.09, "source": "research/amata-deep-dive-2026-12-14.md section 4.1 — earnings-based on the FY2025 normal base: peak-to-peak FY2014-25 EPS CAGR 2.5%, trough-based FY2015/16-25 9.2-10.4%, FY2019-25 9.0%; payout held at the 40% policy floor; 10% ceiling; re-checked after Q3/2026 (9M normal EPS 3.2-3.4 above base, presale 9M 605 rai below the old mid assumption) — unchanged pending FY2026 presale", "as_of": "2026-12-14"},
