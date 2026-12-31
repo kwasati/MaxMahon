@@ -27,13 +27,13 @@
 ## WHAT
 
 ```
-scripts/             # 14 ไฟล์ — ดึงข้อมูล: data_adapter fetch_data set_official_adapter setsmart_adapter update_universe flake_queue
+scripts/             # 13 ไฟล์ — ดึงข้อมูล: data_adapter fetch_data set_official_adapter setsmart_adapter update_universe
                      #          สแกน: screen_stocks scan report_template history_manager
                      #          รายตัว / พอร์ต: fact_sheet holdings_watch rebalance · ขาเซียนฮง: hong_stage1_scanner
 tests/               # pytest — 1 ไฟล์ต่อกลุ่ม ไม่ยิงเน็ต
 config.json          # filters (ด่าน) · fact_sheet (เกณฑ์ใบข้อเท็จจริง) · holdings (นอกแผน + ต้นทุนเฉลี่ย)
 user_data.json       # watchlist + blacklist + notes
-docs/                # niwes-principles.md (หลัก) · deep-dive.md · portfolio-rebalance.md (ขั้นตอน) · data-sources-guide.md
+docs/                # niwes-principles.md (หลัก) · deep-dive.md · portfolio-rebalance.md · find-new-stock.md (ขั้นตอน) · data-sources-guide.md
                      # niwes/ (ฐานค้นคว้า ดร.นิเวศน์) · review-2026-10/ (ผล review ระบบ)
 research/            # deep dive ขา Niwes + TISCO (<sym>-deep-dive-<วันที่>.md) + ผล Hong scanner
 hong-lens/           # sub-project คัดหุ้นแนวเซียนฮง
